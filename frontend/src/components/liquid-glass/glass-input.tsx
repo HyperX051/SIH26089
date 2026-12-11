@@ -52,12 +52,10 @@ export const GlassInput = React.forwardRef<HTMLInputElement, GlassInputProps>(
     return (
       <div
         className={cn(
-          "relative flex items-center gap-2.5 rounded-full border",
-          "border-black/[0.08] dark:border-white/[0.12]",
-          "bg-white/70 dark:bg-neutral-900/65 backdrop-blur-xl",
-          "shadow-[0_2px_12px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.7)]",
-          "dark:shadow-[0_4px_16px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.07)]",
-          "focus-within:border-neutral-400 dark:focus-within:border-neutral-500 transition-colors",
+          "apple-glass-surface relative flex items-center gap-2.5 rounded-full border",
+          "border-white/70 dark:border-white/[0.16]",
+          "bg-white/55 dark:bg-neutral-900/55",
+          "focus-within:scale-[1.01] focus-within:border-white dark:focus-within:border-white/30 transition-all duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)]",
           sizeClasses,
           className
         )}

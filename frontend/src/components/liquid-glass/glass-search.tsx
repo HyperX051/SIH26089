@@ -131,13 +131,11 @@ export function GlassSearch({
     <div ref={rootRef} className={cn("relative w-full", className)}>
       <div
         className={cn(
-          "flex items-center gap-2.5 rounded-full px-4 h-12",
-          "border border-black/[0.08] dark:border-white/[0.12]",
-          "bg-white/75 dark:bg-neutral-900/70 backdrop-blur-xl",
-          "shadow-[0_4px_20px_rgba(0,0,0,0.05),inset_0_1px_0_rgba(255,255,255,0.75)]",
-          "dark:shadow-[0_6px_24px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.08)]",
-          "transition-all duration-200",
-          focused && "border-neutral-400 dark:border-neutral-500"
+          "apple-glass-surface flex items-center gap-2.5 rounded-full px-4 h-12",
+          "border border-white/70 dark:border-white/[0.16]",
+          "bg-white/55 dark:bg-neutral-900/55",
+          "transition-all duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)]",
+          focused && "scale-[1.01] border-white dark:border-white/30"
         )}
       >
         <Search className="h-4 w-4 shrink-0 text-neutral-500 dark:text-neutral-400" />
@@ -169,12 +167,9 @@ export function GlassSearch({
       {showPanel && (
         <div
           className={cn(
-            "absolute left-0 right-0 z-50 mt-2.5 rounded-[24px] p-2.5",
-            "border border-black/[0.08] dark:border-white/[0.12]",
-            "bg-white/88 dark:bg-neutral-900/88 backdrop-blur-2xl",
-            "shadow-[0_20px_48px_-12px_rgba(0,0,0,0.16),inset_0_1px_0_rgba(255,255,255,0.8)]",
-            "dark:shadow-[0_20px_48px_-12px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.08)]",
-            "animate-in fade-in slide-in-from-top-1 duration-150"
+            "apple-glass-surface animate-liquid-pour absolute left-0 right-0 z-50 mt-2.5 origin-top rounded-[24px] p-2.5",
+            "border border-white/70 dark:border-white/[0.16]",
+            "bg-white/78 dark:bg-neutral-900/78"
           )}
         >
           {/* Layer chips */}
