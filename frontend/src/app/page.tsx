@@ -606,12 +606,13 @@ export default function Home() {
               </p>
 
               {/* Hero GlassSearch */}
-              <div className="mt-9 w-full max-w-md">
+              <div className="mt-9 mx-auto flex w-full max-w-md justify-center">
                 <GlassSearch
                   label="Search"
                   placeholder="Search"
                   layers={searchLayers}
                   limit={4}
+                  className="w-full"
                   onAction={handleSearchAction}
                 />
               </div>

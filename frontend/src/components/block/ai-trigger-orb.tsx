@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Sparkles, X, ArrowUpRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Sparkles, X, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { GlassCard } from "@/components/liquid-glass";
 import { cn } from "@/lib/utils";
 
@@ -17,12 +17,22 @@ const QUICK_PROMPTS = [
 ];
 
 export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
+  // Show a brief "what FixNow AI does" intro when the site opens, then collapse to the AI orb
+  const [showIntro, setShowIntro] = useState(true);
   const [active, setActive] = useState(false);
   const [rippling, setRippling] = useState(false);
   const [promptText, setPromptText] = useState("");
   const [aiReply, setAiReply] = useState<string | null>(null);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, []);
+
   const toggleAi = () => {
+    setShowIntro(false);
     setRippling(true);
     setTimeout(() => setRippling(false), 650);
     setActive((prev) => !prev);
@@ -74,7 +84,50 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-      {/* Expanded AI Assistant Panel */}
+      {/* Initial Auto-Intro Bubble: Explains what FixNow AI does, then collapses into the AI symbol */}
+      {showIntro && !active && (
+        <GlassCard className="w-[290px] sm:w-[320px] p-4 shadow-xl border border-white/75 dark:border-white/[0.16] bg-[#FFFDF9]/92 dark:bg-neutral-900/92 backdrop-blur-2xl animate-liquid-pour">
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#2F5D50] dark:text-[#9AC7B9]" />
+              <span className="text-xs font-semibold text-[#1E2421] dark:text-[#F6F4EF]">
+                FixNow AI Assistant
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowIntro(false)}
+              aria-label="Dismiss AI intro"
+              className="rounded-full p-0.5 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <ul className="space-y-1.5 text-[11px] text-neutral-600 dark:text-neutral-300">
+            <li className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
+              Matches your issue to the right local trade
+            </li>
+            <li className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
+              Scans hardware bills via OCR with ₹0 markup
+            </li>
+            <li className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
+              Verifies before/after repair photos
+            </li>
+          </ul>
+          <button
+            type="button"
+            onClick={toggleAi}
+            className="mt-3 w-full rounded-full bg-[#2F5D50]/12 dark:bg-[#9AC7B9]/15 py-1.5 text-[11px] font-semibold text-[#2F5D50] dark:text-[#9AC7B9] hover:bg-[#2F5D50]/20 transition-colors"
+          >
+            Try FixNow AI &rarr;
+          </button>
+        </GlassCard>
+      )}
+
+      {/* Expanded Interactive AI Assistant Panel */}
       {active && (
         <GlassCard className="w-[310px] sm:w-[340px] p-4 shadow-2xl border border-white/70 dark:border-white/[0.16] bg-[#FFFDF9]/90 dark:bg-neutral-900/90 backdrop-blur-2xl animate-liquid-pour">
           <div className="flex items-center justify-between mb-3">
@@ -97,7 +150,6 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
             </button>
           </div>
 
-          {/* Animated AI waveform bar */}
           <div className="mb-3 flex items-center justify-center gap-1 h-7 rounded-2xl bg-[#2F5D50]/8 dark:bg-[#9AC7B9]/10 px-3">
             {[0, 1, 2, 3, 4, 5, 6].map((bar) => (
               <span
@@ -115,7 +167,6 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
             </span>
           </div>
 
-          {/* Quick repair chips */}
           <div className="flex flex-wrap gap-1.5 mb-3">
             {QUICK_PROMPTS.map((item) => (
               <button
@@ -162,14 +213,12 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
             : "bg-[#FFFDF9]/80 dark:bg-neutral-900/80 text-[#2F5D50] dark:text-[#9AC7B9] border-white/80 dark:border-white/[0.18] shadow-[0_8px_24px_rgba(30,36,33,0.14),inset_0_1.5px_1px_rgba(255,255,255,0.9)]"
         )}
       >
-        {/* Expanding ripple ring when pressed */}
         {rippling && (
           <span
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#2F5D50] dark:border-[#9AC7B9] animate-ping"
           />
         )}
-        {/* Subtle rotating clay/sage halo when active */}
         <span
           aria-hidden="true"
           className={cn(
