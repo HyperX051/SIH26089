@@ -83,22 +83,6 @@ export default function WorkerLogin() {
         <FixNowLogo />
       </Link>
 
-      <div
-        aria-hidden
-        className="pointer-events-none fixed top-1/2 left-1/2 -z-10 grid -translate-x-1/2 -translate-y-1/2 grid-cols-[repeat(13,40px)]"
-      >
-        {Array.from({ length: COLS * ROWS }, (_, i) => (
-          <span
-            key={i}
-            className="relative size-10"
-            style={{ opacity: gridFade(i % COLS, Math.floor(i / COLS)) }}
-          >
-            <span className="absolute inset-x-0 top-0 h-px bg-black/[0.06] dark:bg-white/[0.07]" />
-            <span className="absolute inset-y-0 left-0 w-px bg-black/[0.06] dark:bg-white/[0.07]" />
-          </span>
-        ))}
-      </div>
-
       <GlassCard className="w-full max-w-md p-8 animate-calm-in">
         <div className="text-center mb-7">
           <span className="mb-3 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
@@ -145,6 +129,8 @@ export default function WorkerLogin() {
                   onValueChange={setName}
                   start={<User className="w-4 h-4" />}
                   placeholder="Ramesh Kumar"
+                  clearable={false}
+                  className="w-full"
                   required={mode === 'REGISTER'}
                 />
               </div>
@@ -161,6 +147,8 @@ export default function WorkerLogin() {
                     onValueChange={setUpiId}
                     start={<Wallet className="w-4 h-4" />}
                     placeholder="example@bank"
+                    clearable={false}
+                    className="w-full"
                   />
                   <label
                     className={`flex items-center justify-center gap-2 w-full rounded-full border border-dashed border-black/15 dark:border-white/20 bg-white/40 dark:bg-neutral-900/40 py-2.5 text-xs font-medium text-neutral-600 dark:text-neutral-300 hover:bg-white/70 dark:hover:bg-neutral-800/60 transition-colors cursor-pointer ${
@@ -193,6 +181,8 @@ export default function WorkerLogin() {
               onValueChange={setPhone}
               start={<Phone className="w-4 h-4" />}
               placeholder="+91 98765 43210"
+              clearable={false}
+              className="w-full"
               required
             />
           </div>
@@ -209,6 +199,7 @@ export default function WorkerLogin() {
               start={<Lock className="w-4 h-4" />}
               placeholder="••••••••"
               clearable={false}
+              className="w-full"
               required
             />
           </div>

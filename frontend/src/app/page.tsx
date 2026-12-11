@@ -63,6 +63,7 @@ import FlipText from '@/components/block/flip-text';
 import HeroAmbientMotion from '@/components/block/hero-ambient-motion';
 import RepairFlowRibbon from '@/components/block/repair-flow-ribbon';
 import FixNowLogo from '@/components/block/fixnow-logo';
+import AiTriggerOrb from '@/components/block/ai-trigger-orb';
 
 const DynamicMapPicker = dynamic(() => import('@/components/MapPicker'), { ssr: false });
 
@@ -1153,6 +1154,17 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      <AiTriggerOrb
+        onSelectService={(serviceId) => {
+          if (!token) {
+            router.push('/customer/login');
+            return;
+          }
+          setSelectedService(serviceId);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
     </div>
   );
 }
