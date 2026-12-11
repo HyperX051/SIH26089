@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguageStore, LANGUAGES, type LangCode } from '@/store/useLanguageStore';
+import { GlassButton, GlassCard } from '@/components/liquid-glass';
 
 function applyLang(code: string) {
   const domain = window.location.hostname;
@@ -17,7 +18,7 @@ export default function LanguageSwitcher({ compact }: { compact?: boolean }) {
       <select
         value={lang}
         onChange={(e) => { setLang(e.target.value as LangCode); applyLang(e.target.value); }}
-        className="text-xs font-bold bg-background border border-border text-foreground px-2 py-1.5 rounded-lg cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary"
+        className="text-xs font-medium bg-[#FFFDF9]/80 dark:bg-neutral-900/80 border border-[#E5DFD3] dark:border-white/[0.12] text-foreground px-3 py-1.5 rounded-full cursor-pointer focus:outline-none"
         title="Select Language"
       >
         {LANGUAGES.map((l) => (
@@ -28,23 +29,26 @@ export default function LanguageSwitcher({ compact }: { compact?: boolean }) {
   }
 
   return (
-    <div className="bg-card border border-border p-6 rounded-3xl shadow-sm mb-6">
-      <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">Select Language</h3>
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-        {LANGUAGES.map((l) => (
-          <button
-            key={l.code}
-            onClick={() => { setLang(l.code); applyLang(l.code); }}
-            className={`px-4 py-3 rounded-xl border text-sm font-bold transition-all ${
-              lang === l.code 
-                ? 'bg-primary text-primary-foreground border-primary shadow-[2px_2px_0px_rgba(0,0,0,1)]' 
-                : 'bg-background hover:bg-muted border-border text-foreground hover:shadow-sm'
-            }`}
-          >
-            {l.native}
-          </button>
-        ))}
+    <GlassCard className="p-6 mb-6">
+      <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-4">
+        Select Language
+      </h3>
+      <div className="flex flex-wrap gap-2.5">
+        {LANGUAGES.map((l) => {
+          const active = lang === l.code;
+          return (
+            <GlassButton
+              key={l.code}
+              size="sm"
+              material={active ? 'tinted' : 'clear'}
+              className={active ? 'bg-[#2F5D50] text-white' : ''}
+              onClick={() => { setLang(l.code); applyLang(l.code); }}
+            >
+              {l.native}
+            </GlassButton>
+          );
+        })}
       </div>
-    </div>
+    </GlassCard>
   );
 }

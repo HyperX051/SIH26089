@@ -510,7 +510,7 @@ export default function Home() {
           <div className="flex items-center gap-2.5">
             {!token ? (
               <Link href="/customer/login">
-                <GlassButton size="sm" material="tinted">
+                <GlassButton size="sm" material="tinted" className="bg-[#2F5D50] text-white">
                   Sign In
                 </GlassButton>
               </Link>
@@ -590,13 +590,13 @@ export default function Home() {
               <HeroAmbientMotion />
               <SubtleGrid />
 
-              <GlassBadge className="mb-6 bg-[#2F5D50] text-white">
-                Cooperative
-              </GlassBadge>
+              <span className="mb-6 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#FFFDF9]/80 dark:bg-neutral-900/70 backdrop-blur-md px-3.5 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9] shadow-sm">
+                Cooperative Local Services · Tier 2 &amp; 3 Cities
+              </span>
 
-              <h1 className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.2] text-neutral-900 dark:text-neutral-50 animate-calm-in">
+              <h1 className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.25] text-neutral-900 dark:text-neutral-50 animate-calm-in">
                 Trusted local repairs,{' '}
-                <FlipText hoverText="with honest, upfront pricing." className="text-[#2F5D50] dark:text-[#9AC7B9]">
+                <FlipText hoverText="with upfront pricing." className="text-[#2F5D50] dark:text-[#9AC7B9]">
                   without the guesswork.
                 </FlipText>
               </h1>
@@ -606,10 +606,10 @@ export default function Home() {
               </p>
 
               {/* Hero GlassSearch */}
-              <div className="mt-9 w-full max-w-lg">
+              <div className="mt-9 w-full max-w-md">
                 <GlassSearch
-                  label="Search FixNow"
-                  placeholder="Search a service (e.g. Plumbing, AC) or topic..."
+                  label="Search"
+                  placeholder="Search"
                   layers={searchLayers}
                   limit={4}
                   onAction={handleSearchAction}
@@ -620,6 +620,7 @@ export default function Home() {
                 <GlassButton
                   size="lg"
                   material="tinted"
+                  className="bg-[#2F5D50] text-white"
                   onClick={() => document.getElementById('services-section')?.scrollIntoView({ behavior: 'smooth' })}
                 >
                   Browse Services
@@ -681,7 +682,9 @@ export default function Home() {
             <section id="pricing-section" className="scroll-mt-24">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-5 space-y-4">
-                  <GlassBadge className="bg-[#B86B4B] text-white">Upfront</GlassBadge>
+                  <span className="inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#B86B4B]/12 dark:bg-[#C97B59]/15 px-3 py-1 text-xs font-medium text-[#B86B4B] dark:text-[#C97B59]">
+                    Upfront &amp; Receipt-Verified
+                  </span>
                   <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
                     Know what you pay before anyone knocks.
                   </h2>
@@ -854,17 +857,17 @@ export default function Home() {
 
         {/* State: Booking Form */}
         {selectedService && bookingStatus === 'IDLE' && (
-          <div className="max-w-2xl mx-auto border border-border rounded-3xl bg-card p-8 md:p-10 animate-in slide-in-from-bottom-4 shadow-xl">
+          <GlassCard className="max-w-2xl mx-auto p-8 md:p-10 animate-calm-in">
             <button
               onClick={() => setSelectedService(null)}
-              className="text-xs font-bold text-muted-foreground hover:text-foreground mb-8 uppercase tracking-wider flex items-center gap-2 transition-colors"
+              className="text-xs font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 mb-6 uppercase tracking-wider flex items-center gap-2 transition-colors"
             >
               &larr; Back to Services
             </button>
 
-            <div className="mb-10 pb-6 border-b border-border flex justify-between items-center">
+            <div className="mb-8 pb-5 border-b border-[#E5DFD3] dark:border-white/[0.08] flex justify-between items-center">
               <div>
-                <h2 className="text-2xl font-extrabold text-foreground mb-2">
+                <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-1">
                   Book: {CATEGORIES.find((c) => c.id === selectedService)?.name}
                 </h2>
                 <p className="text-muted-foreground text-sm">
@@ -873,32 +876,21 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="space-y-8">
+            <div className="space-y-7">
               <div>
-                <label className="block text-xs font-bold text-foreground mb-3 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
                   Service Timing
                 </label>
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  <button
-                    onClick={() => setBookingType('INSTANT')}
-                    className={`flex items-center justify-center gap-2 p-3 rounded-xl border font-bold text-sm transition-colors ${
-                      bookingType === 'INSTANT'
-                        ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 shadow-sm'
-                        : 'border-border text-muted-foreground hover:bg-muted/50'
-                    }`}
-                  >
-                    <Zap className="w-4 h-4" /> Instant
-                  </button>
-                  <button
-                    onClick={() => setBookingType('SCHEDULED')}
-                    className={`flex items-center justify-center gap-2 p-3 rounded-xl border font-bold text-sm transition-colors ${
-                      bookingType === 'SCHEDULED'
-                        ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-900 shadow-sm'
-                        : 'border-border text-muted-foreground hover:bg-muted/50'
-                    }`}
-                  >
-                    <CalendarClock className="w-4 h-4" /> Schedule Later
-                  </button>
+                <div className="mb-4">
+                  <GlassTabs
+                    aria-label="Service Timing"
+                    value={bookingType}
+                    onValueChange={setBookingType}
+                    options={[
+                      { value: 'INSTANT', label: 'Instant' },
+                      { value: 'SCHEDULED', label: 'Schedule Later' },
+                    ]}
+                  />
                 </div>
                 {bookingType === 'SCHEDULED' && (
                   <div className="animate-in fade-in slide-in-from-top-2">
@@ -908,9 +900,9 @@ export default function Home() {
                       max={getMaxDate()}
                       value={scheduledFor}
                       onChange={(e) => setScheduledFor(e.target.value)}
-                      className="w-full bg-background border border-border rounded-xl p-3 text-sm text-foreground focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-colors"
+                      className="w-full bg-white/70 dark:bg-neutral-900/70 border border-[#E5DFD3] dark:border-white/[0.12] rounded-2xl p-3 text-sm text-foreground focus:outline-none focus:border-[#2F5D50] transition-colors"
                     />
-                    <p className="text-[10px] text-muted-foreground mt-2 uppercase tracking-wide">
+                    <p className="text-[11px] text-muted-foreground mt-2">
                       You can schedule up to 1 month in advance.
                     </p>
                   </div>
@@ -918,7 +910,7 @@ export default function Home() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-foreground mb-3 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
                   Problem Details
                 </label>
                 <div className="relative mb-3">
@@ -927,13 +919,13 @@ export default function Home() {
                     onChange={(e) => setProblemDescription(e.target.value)}
                     placeholder="Describe the issue in detail..."
                     rows={4}
-                    className="w-full bg-background border border-border rounded-xl p-4 text-foreground text-sm focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 transition-all resize-none shadow-sm"
+                    className="w-full bg-white/70 dark:bg-neutral-900/70 border border-[#E5DFD3] dark:border-white/[0.12] rounded-2xl p-4 text-foreground text-sm focus:outline-none focus:border-[#2F5D50] transition-all resize-none"
                   />
                 </div>
 
-                <div className="flex flex-col gap-2 relative mt-4">
-                  <label className="inline-flex items-center justify-center gap-2 bg-muted hover:bg-muted/70 text-muted-foreground px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer w-max uppercase tracking-wider mb-2">
-                    <Camera className="w-4 h-4" /> {issuePhoto ? 'CHANGE PHOTO' : 'UPLOAD PHOTO'}
+                <div className="flex flex-col gap-2 relative mt-3">
+                  <label className="inline-flex items-center justify-center gap-2 bg-white/70 hover:bg-white dark:bg-neutral-800/70 text-foreground border border-[#E5DFD3] dark:border-white/[0.12] px-4 py-2 rounded-full text-xs font-medium transition-colors cursor-pointer w-max">
+                    <Camera className="w-4 h-4" /> {issuePhoto ? 'Change Photo' : 'Upload Photo'}
                     <input
                       type="file"
                       accept="image/*"
@@ -942,7 +934,7 @@ export default function Home() {
                     />
                   </label>
                   {issuePhoto && (
-                    <span className="text-xs text-neutral-700 dark:text-neutral-300 font-bold flex items-center gap-1">
+                    <span className="text-xs text-[#2F5D50] dark:text-[#9AC7B9] font-medium flex items-center gap-1">
                       <CheckCircle className="w-4 h-4" /> Photo attached
                     </span>
                   )}
@@ -950,10 +942,10 @@ export default function Home() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-foreground mb-3 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-muted-foreground mb-3 uppercase tracking-wider">
                   Service Location
                 </label>
-                <div className="border border-border rounded-xl overflow-hidden mb-3 h-[250px] bg-background shadow-sm">
+                <div className="border border-[#E5DFD3] dark:border-white/[0.12] rounded-2xl overflow-hidden mb-3 h-[250px] bg-background">
                   <DynamicMapPicker
                     initialPosition={location ? { lat: location.latitude, lng: location.longitude } : null}
                     onLocationSelect={async (lat, lng) => {
@@ -972,42 +964,41 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="flex items-center justify-between border border-border rounded-xl p-4 bg-background text-sm shadow-sm">
+                <div className="flex items-center justify-between border border-[#E5DFD3] dark:border-white/[0.12] rounded-2xl p-4 bg-white/60 dark:bg-neutral-900/60 text-sm">
                   <div className="flex items-center gap-3 truncate">
                     {locationLoading ? (
                       <Loader2 className="w-4 h-4 animate-spin text-muted-foreground shrink-0" />
                     ) : (
-                      <MapPin className="w-4 h-4 text-foreground shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
                     )}
                     <span className="font-medium text-foreground truncate">
                       {locationLoading ? "Detecting location..." : location ? location.address : locationError || "Please pin your location"}
                     </span>
                   </div>
-                  <button
-                    onClick={fetchLocation}
-                    className="text-xs font-bold text-foreground hover:underline shrink-0 ml-4 uppercase tracking-wider"
-                  >
+                  <GlassButton size="sm" onClick={fetchLocation} className="shrink-0 ml-4">
                     Auto Detect
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between bg-muted/30 p-4 rounded-xl border border-border">
-                <span className="text-sm font-bold text-foreground">Estimated Base Price</span>
-                <span className="text-lg font-extrabold text-foreground">
+              <div className="flex items-center justify-between bg-[#2F5D50]/8 dark:bg-[#9AC7B9]/10 p-4 rounded-2xl border border-[#2F5D50]/15 dark:border-[#9AC7B9]/20">
+                <span className="text-sm font-medium text-foreground">Estimated Base Price</span>
+                <span className="text-lg font-semibold text-[#2F5D50] dark:text-[#9AC7B9]">
                   ₹{CATEGORIES.find((c) => c.id === selectedService)?.basePrice || 199}
                 </span>
               </div>
 
-              <button
+              <GlassButton
+                size="lg"
+                material="tinted"
                 onClick={handleBookService}
                 disabled={!problemDescription.trim() || locationLoading || !location || (bookingType === 'SCHEDULED' && !scheduledFor)}
-                className="w-full bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-white disabled:bg-muted disabled:text-muted-foreground py-4 font-bold text-sm tracking-wide uppercase transition-colors rounded-xl shadow-md"
+                className="w-full bg-[#2F5D50] text-white"
               >
                 Broadcast Job
-              </button>
+              </GlassButton>
             </div>
-          </div>
+          </GlassCard>
         )}
 
         {/* Status: SEARCHING */}

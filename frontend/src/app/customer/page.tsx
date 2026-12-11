@@ -250,7 +250,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                 <p className="text-xs text-neutral-500">
                   The booking will automatically complete once the worker confirms receipt on their device.
                 </p>
-                <GlassButton size="sm" material="tinted" disabled={paying} onClick={handlePaid}>
+                <GlassButton size="sm" material="tinted" className="bg-[#2F5D50] text-white" disabled={paying} onClick={handlePaid}>
                   {paying ? 'Updating...' : 'I Have Paid'}
                 </GlassButton>
               </div>
@@ -293,7 +293,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
               />
               <div className="flex gap-3 w-full">
                 <GlassButton onClick={() => setShowCancelConfirm(false)} className="flex-1">Keep it</GlassButton>
-                <GlassButton onClick={handleCancel} disabled={cancelling} material="tinted" className="flex-1">
+                <GlassButton onClick={handleCancel} disabled={cancelling} material="tinted" className="flex-1 bg-[#2F5D50] text-white">
                   {cancelling ? 'Cancelling...' : 'Yes, Cancel'}
                 </GlassButton>
               </div>
@@ -321,7 +321,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                         placeholder="Tell us more about your experience (optional)"
                         className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl p-3 text-sm min-h-[80px] focus:outline-none"
                       />
-                      <GlassButton onClick={handleSubmitRating} disabled={submittingRating} material="tinted" className="w-full">
+                      <GlassButton onClick={handleSubmitRating} disabled={submittingRating} material="tinted" className="w-full bg-[#2F5D50] text-white">
                         {submittingRating ? 'Submitting…' : `Submit ${rating}-Star Rating`}
                       </GlassButton>
                     </div>
@@ -459,7 +459,7 @@ export default function CustomerDashboard() {
                   </p>
                 </div>
                 <Link href="/">
-                  <GlassButton size="sm" material="tinted">+ New Booking</GlassButton>
+                  <GlassButton size="sm" material="tinted" className="bg-[#2F5D50] text-white">+ New Booking</GlassButton>
                 </Link>
               </div>
 
@@ -479,7 +479,7 @@ export default function CustomerDashboard() {
                 <GlassCard className="text-center py-16 px-6">
                   <p className="text-neutral-500 font-medium text-sm mb-5">No bookings yet</p>
                   <Link href="/">
-                    <GlassButton material="tinted">Book a Service</GlassButton>
+                    <GlassButton material="tinted" className="bg-[#2F5D50] text-white">Book a Service</GlassButton>
                   </Link>
                 </GlassCard>
               ) : (
@@ -568,7 +568,7 @@ export default function CustomerDashboard() {
                 </div>
                 <GlassButton
                   material="tinted"
-                  className="w-full"
+                  className="w-full bg-[#2F5D50] text-white"
                   onClick={async () => {
                     try {
                       const res = await api.put('/users/profile', { name: profileName, phone: profilePhone }, { headers: { Authorization: `Bearer ${token}` } });

@@ -25,35 +25,35 @@
 
 @layer base {
   :root {
-    --background: 50 35% 85%; /* Much darker, richer cream/beige */
-    --foreground: 0 0% 10%; /* Dark text */
+    --background: 43 29% 95%; /* Warm Alabaster #F6F4EF */
+    --foreground: 150 9% 13%; /* Deep Forest Charcoal #1E2421 */
 
-    --card: 50 35% 88%; /* Slightly lighter for cards to pop against the background */
-    --card-foreground: 0 0% 10%;
+    --card: 45 40% 98%; /* Warm Ivory #FFFDF9 */
+    --card-foreground: 150 9% 13%;
 
-    --popover: 50 30% 99%;
-    --popover-foreground: 0 0% 10%;
+    --popover: 45 40% 98%;
+    --popover-foreground: 150 9% 13%;
 
-    --primary: 158 64% 52%; /* CivicVoice Teal #34d399 */
-    --primary-foreground: 0 0% 100%; /* White text on primary */
+    --primary: 163 33% 27%; /* Muted Forest Sage #2F5D50 */
+    --primary-foreground: 43 29% 95%;
 
-    --secondary: 50 35% 82%; /* Slightly darker cream for sidebar/secondary backgrounds */
-    --secondary-foreground: 0 0% 10%;
+    --secondary: 40 22% 91%;
+    --secondary-foreground: 150 9% 13%;
 
-    --muted: 50 30% 80%; /* Even darker for muted elements/borders */
-    --muted-foreground: 0 0% 35%;
+    --muted: 40 20% 90%;
+    --muted-foreground: 150 6% 40%;
 
-    --accent: 158 64% 52%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 18 43% 51%; /* Soft Clay / Terracotta #B86B4B */
+    --accent-foreground: 45 40% 98%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 50 15% 90%;
-    --input: 50 15% 90%;
-    --ring: 158 64% 52%;
+    --border: 40 24% 86%; /* #E5DFD3 */
+    --input: 40 24% 86%;
+    --ring: 163 33% 27%;
 
-    --radius: 0.75rem; /* Softer, rounder corners */
+    --radius: 0.75rem;
   }
 
   .dark {

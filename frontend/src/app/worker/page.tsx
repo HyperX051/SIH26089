@@ -508,7 +508,7 @@ export default function WorkerDashboard() {
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     Upload your identity credentials and receive at least one verified badge before viewing and accepting jobs.
                   </p>
-                  <GlassButton material="tinted" onClick={() => setActiveTab('PROFILE')} className="w-full">
+                  <GlassButton material="tinted" onClick={() => setActiveTab('PROFILE')} className="w-full bg-[#2F5D50] text-white">
                     Verify Profile Now
                   </GlassButton>
                 </GlassCard>
@@ -543,7 +543,7 @@ export default function WorkerDashboard() {
                         <p className="text-xs text-neutral-500">
                           Add your UPI ID and verify your trade credentials to start receiving jobs.
                         </p>
-                        <GlassButton size="sm" material="tinted" onClick={() => setActiveTab('PROFILE')}>
+                        <GlassButton size="sm" material="tinted" className="bg-[#2F5D50] text-white" onClick={() => setActiveTab('PROFILE')}>
                           Go to Profile
                         </GlassButton>
                       </GlassCard>
@@ -599,7 +599,7 @@ export default function WorkerDashboard() {
                               material="tinted"
                               onClick={() => acceptGig(job)}
                               disabled={acceptingJobId === job.booking_id || jobStatus !== 'IDLE'}
-                              className="w-full"
+                              className="w-full bg-[#2F5D50] text-white"
                             >
                               {acceptingJobId === job.booking_id
                                 ? 'Accepting...'
@@ -636,7 +636,7 @@ export default function WorkerDashboard() {
                 <div className="space-y-4">
                   <h2 className="text-2xl font-semibold">No Active Job</h2>
                   <p className="text-sm text-neutral-500">You don&apos;t have any ongoing jobs at the moment.</p>
-                  <GlassButton material="tinted" onClick={() => setActiveTab('JOBS')}>
+                  <GlassButton material="tinted" className="bg-[#2F5D50] text-white" onClick={() => setActiveTab('JOBS')}>
                     Find Jobs on Dispatch Radar
                   </GlassButton>
                 </div>
@@ -675,7 +675,7 @@ export default function WorkerDashboard() {
                       )}
 
                       {jobStatus === 'ACCEPTED' && (
-                        <GlassButton material="tinted" onClick={() => setJobStatus('IN_PROGRESS')} className="w-full">
+                        <GlassButton material="tinted" onClick={() => setJobStatus('IN_PROGRESS')} className="w-full bg-[#2F5D50] text-white">
                           Arrived &amp; Start Job
                         </GlassButton>
                       )}
@@ -758,6 +758,7 @@ export default function WorkerDashboard() {
                           <GlassButton
                             material="tinted"
                             size="lg"
+                            className="bg-[#2F5D50] text-white"
                             onClick={verifyOTP}
                             disabled={otp.length !== 6 || !beforeImage || !afterImage}
                           >
@@ -780,7 +781,7 @@ export default function WorkerDashboard() {
                         )}
                         <GlassButton
                           material="tinted"
-                          className="w-full"
+                          className="w-full bg-[#2F5D50] text-white"
                           onClick={async () => {
                             try {
                               await api.post(`/bookings/${activeBookingId}/worker-confirm-payment`, {}, { headers: { Authorization: `Bearer ${token}` } });
@@ -803,7 +804,7 @@ export default function WorkerDashboard() {
                         </p>
                         <GlassButton
                           material="tinted"
-                          className="w-full"
+                          className="w-full bg-[#2F5D50] text-white"
                           onClick={async () => {
                             try {
                               await api.post(`/bookings/${activeBookingId}/worker-confirm-payment`, {}, { headers: { Authorization: `Bearer ${token}` } });
@@ -829,7 +830,7 @@ export default function WorkerDashboard() {
                             <span>₹{(parseFloat(activeJobDetails?.estimated_wage || '450') - 22.5).toFixed(2)}</span>
                           </div>
                         </div>
-                        <GlassButton material="tinted" onClick={resetJobState} className="w-full">
+                        <GlassButton material="tinted" onClick={resetJobState} className="w-full bg-[#2F5D50] text-white">
                           Return to Radar
                         </GlassButton>
                       </GlassCard>
@@ -954,7 +955,7 @@ export default function WorkerDashboard() {
                       : 'Location not set — update GPS to receive nearby jobs.')}
                 </p>
               </div>
-              <GlassButton material="tinted" size="sm" onClick={updateLocation}>
+              <GlassButton material="tinted" size="sm" className="bg-[#2F5D50] text-white" onClick={updateLocation}>
                 Update GPS
               </GlassButton>
             </GlassCard>

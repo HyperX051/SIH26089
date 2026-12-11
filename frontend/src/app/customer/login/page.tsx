@@ -164,7 +164,7 @@ export default function CustomerLogin() {
               size="lg"
               material="tinted"
               disabled={loading}
-              className="w-full"
+              className="w-full bg-[#2F5D50] text-white"
             >
               {loading ? 'Processing...' : mode === 'LOGIN' ? 'Sign In' : 'Create Account'}
             </GlassButton>

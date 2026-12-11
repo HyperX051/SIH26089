@@ -123,7 +123,7 @@ export default function AdminLogin() {
               size="lg"
               material="tinted"
               disabled={loading}
-              className="w-full"
+              className="w-full bg-[#2F5D50] text-white"
             >
               {loading ? 'Authenticating...' : 'Secure Login'}
             </GlassButton>

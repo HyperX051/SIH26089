@@ -23,16 +23,16 @@ export default function FlipText({
       <span
         onClick={() => setTapped((prev) => !prev)}
         className={cn(
-          "group relative inline-grid items-center overflow-hidden cursor-pointer select-none align-bottom [perspective:900px] py-[0.14em] -my-[0.14em]",
+          "group relative inline-grid items-center overflow-hidden cursor-pointer select-none align-top",
           className
         )}
         aria-label={`${children} — ${hoverText}`}
       >
         <span
           className={cn(
-            "col-start-1 row-start-1 inline-block leading-[1.2] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "group-hover:-translate-y-full group-hover:opacity-0 group-hover:blur-[2px]",
-            tapped && "-translate-y-full opacity-0 blur-[2px]"
+            "col-start-1 row-start-1 inline-block leading-[1.25] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "group-hover:-translate-y-[110%] group-hover:opacity-0",
+            tapped && "-translate-y-[110%] opacity-0"
           )}
         >
           {children}
@@ -40,9 +40,9 @@ export default function FlipText({
         <span
           aria-hidden="true"
           className={cn(
-            "col-start-1 row-start-1 inline-block leading-[1.2] translate-y-full opacity-0 blur-[2px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0",
-            tapped && "translate-y-0 opacity-100 blur-0"
+            "col-start-1 row-start-1 inline-block leading-[1.25] translate-y-[110%] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "group-hover:translate-y-0 group-hover:opacity-100",
+            tapped && "translate-y-0 opacity-100"
           )}
         >
           {hoverText}
@@ -68,12 +68,12 @@ export default function FlipText({
           <span
             key={`${index}-${char}`}
             aria-hidden="true"
-            className="relative inline-block overflow-hidden leading-[1.25] py-[0.08em] -my-[0.08em]"
+            className="relative inline-block overflow-hidden leading-[1.25]"
           >
             <span
               className={cn(
-                "inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full",
-                tapped && "-translate-y-full"
+                "inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[110%]",
+                tapped && "-translate-y-[110%]"
               )}
               style={{ transitionDelay: `${index * delayStepMs}ms` }}
             >
@@ -81,7 +81,7 @@ export default function FlipText({
             </span>
             <span
               className={cn(
-                "absolute inset-0 inline-block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0",
+                "absolute inset-0 inline-block translate-y-[110%] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0",
                 tapped && "translate-y-0"
               )}
               style={{ transitionDelay: `${index * delayStepMs}ms` }}
