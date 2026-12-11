@@ -10,9 +10,8 @@ import {
   GlassBadge,
   GlassButton,
   GlassCard,
-  GlassInput,
-  GlassInputError,
 } from '@/components/liquid-glass';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 
@@ -71,7 +70,7 @@ export default function AdminLogin() {
 
       <GlassCard className="w-full max-w-md p-8 animate-calm-in">
         <div className="text-center mb-8">
-          <GlassBadge className="mb-3">Cooperative Governance</GlassBadge>
+          <GlassBadge className="mb-3 bg-[#2F5D50] text-white">Governance</GlassBadge>
           <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
             <FlipText hoverText="Transparent cooperative.">Admin Command</FlipText>
           </h1>
@@ -81,10 +80,8 @@ export default function AdminLogin() {
         </div>
 
         {error && (
-          <div className="mb-5 flex justify-center">
-            <GlassInputError className="w-full justify-center py-2 rounded-2xl">
-              {error}
-            </GlassInputError>
+          <div role="alert" className="mb-5 rounded-full border border-red-300/60 bg-red-50/80 dark:bg-red-950/40 dark:border-red-500/30 px-4 py-2 text-center text-xs font-medium text-red-700 dark:text-red-300">
+            {error}
           </div>
         )}
 

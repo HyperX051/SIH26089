@@ -15,9 +15,9 @@ import {
   GlassBadge,
   GlassButton,
   GlassCard,
-  GlassInput,
   GlassTabs,
 } from '@/components/liquid-glass';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 
@@ -436,8 +436,7 @@ export default function WorkerDashboard() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <GlassBadge className="hidden sm:inline-flex">
-            <span className={`w-1.5 h-1.5 rounded-full ${jobStatus === 'IDLE' ? 'bg-neutral-900 dark:bg-white animate-pulse' : 'bg-neutral-500'}`} />
+          <GlassBadge className="hidden sm:inline-flex bg-[#2F5D50] text-white">
             {jobStatus === 'IDLE' ? 'Available' : 'On Job'}
           </GlassBadge>
           {jobStatus !== 'IDLE' && jobStatus !== 'COMPLETED' && (
@@ -869,7 +868,7 @@ export default function WorkerDashboard() {
           <div className="max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-5 animate-calm-in">
             <GlassCard className="p-7 flex flex-col justify-between space-y-5">
               <div>
-                <GlassBadge className="mb-3">Cooperative Health Insurance</GlassBadge>
+                <GlassBadge className="mb-3 bg-[#2F5D50] text-white">Insurance</GlassBadge>
                 <div className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-neutral-900 dark:bg-white animate-pulse" />
                   <h3 className="text-3xl font-semibold">Active</h3>
@@ -996,7 +995,7 @@ export default function WorkerDashboard() {
                   <label className="block text-xs font-medium text-neutral-500 mb-1.5 px-3">UPI ID</label>
                   <GlassInput
                     value={profile?.upi_id || ''}
-                    onValueChange={(val) => setProfile((prev: any) => ({ ...prev, upi_id: val }))}
+                    onValueChange={(val: string) => setProfile((prev: any) => ({ ...prev, upi_id: val }))}
                     placeholder="worker@upi"
                   />
                 </div>
@@ -1004,7 +1003,7 @@ export default function WorkerDashboard() {
                   <label className="block text-xs font-medium text-neutral-500 mb-1.5 px-3">Service Pincode</label>
                   <GlassInput
                     value={profile?.servicePincode || ''}
-                    onValueChange={(val) => setProfile((prev: any) => ({ ...prev, servicePincode: val }))}
+                    onValueChange={(val: string) => setProfile((prev: any) => ({ ...prev, servicePincode: val }))}
                     placeholder="e.g. 560001"
                   />
                 </div>

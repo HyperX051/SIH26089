@@ -40,12 +40,15 @@ import { useStomp } from '@/hooks/useStomp';
 import { useAuthStore } from '@/store/useAuthStore';
 import UPIPayment from '@/components/UPIPayment';
 import { useTheme } from 'next-themes';
+import { Field } from '@ui-sdk/react/field';
 import {
   GlassBadge,
   GlassButton,
   GlassCard,
-  GlassInput,
-  GlassInputError,
+  GlassTabs,
+} from '@/components/liquid-glass';
+import { GlassInput, GlassInputError } from '@/components/liquid-glass/glass-input';
+import {
   GlassMenu,
   GlassMenuContent,
   GlassMenuItem,
@@ -54,11 +57,9 @@ import {
   GlassMenuSubContent,
   GlassMenuSubTrigger,
   GlassMenuTrigger,
-  GlassSearch,
-  GlassSelect,
-  GlassTabs,
-  type GlassSearchLayer,
-} from '@/components/liquid-glass';
+} from '@/components/liquid-glass/glass-menu';
+import { GlassSearch, type GlassSearchLayer } from '@/components/liquid-glass/glass-search';
+import { GlassSelect } from '@/components/liquid-glass/glass-select';
 import FlipText from '@/components/block/flip-text';
 import HeroAmbientMotion from '@/components/block/hero-ambient-motion';
 import RepairFlowRibbon from '@/components/block/repair-flow-ribbon';
@@ -589,8 +590,8 @@ export default function Home() {
               <HeroAmbientMotion />
               <SubtleGrid />
 
-              <GlassBadge className="mb-6">
-                Cooperative Local Services · Tier 2 &amp; 3 Cities
+              <GlassBadge className="mb-6 bg-[#2F5D50] text-white">
+                Cooperative
               </GlassBadge>
 
               <h1 className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.2] text-neutral-900 dark:text-neutral-50 animate-calm-in">
@@ -680,7 +681,7 @@ export default function Home() {
             <section id="pricing-section" className="scroll-mt-24">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-5 space-y-4">
-                  <GlassBadge>Upfront &amp; Receipt-Verified</GlassBadge>
+                  <GlassBadge className="bg-[#B86B4B] text-white">Upfront</GlassBadge>
                   <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
                     Know what you pay before anyone knocks.
                   </h2>
@@ -812,33 +813,38 @@ export default function Home() {
               </p>
 
               <form
-                noValidate
                 onSubmit={handleSubscribe}
                 className="mt-6 flex w-full max-w-md flex-col gap-2.5 sm:flex-row sm:items-center"
               >
                 <div className="relative min-w-0 sm:flex-1 text-left">
-                  <GlassInput
-                    size="lg"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    clearable={false}
-                    value={emailInput}
-                    start={<Mail className="w-4 h-4" />}
-                    onValueChange={(val) => {
-                      setEmailInput(val);
-                      if (emailError) setEmailError('');
-                      if (subscribedEmail) setSubscribedEmail('');
-                    }}
-                    className="w-full"
-                  />
-                  {emailError && (
-                    <div className="mt-2">
-                      <GlassInputError>{emailError}</GlassInputError>
+                  <Field name="email" className="relative">
+                    <GlassInput
+                      size="lg"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      clearable={false}
+                      value={emailInput}
+                      start={<Mail className="w-4 h-4" />}
+                      onValueChange={(val: string) => {
+                        setEmailInput(val);
+                        if (emailError) setEmailError('');
+                        if (subscribedEmail) setSubscribedEmail('');
+                      }}
+                      className="w-full"
+                    />
+                    <div className="absolute inset-x-0 top-full mt-2">
+                      <GlassInputError match="valueMissing">
+                        Enter your email address.
+                      </GlassInputError>
+                      <GlassInputError match="typeMismatch">
+                        Enter a valid email address.
+                      </GlassInputError>
                     </div>
-                  )}
+                  </Field>
                 </div>
-                <GlassButton type="submit" size="lg" material="tinted" className="shrink-0">
+                <GlassButton type="submit" size="lg" material="tinted" className="shrink-0 bg-[#2F5D50] text-white">
                   {subscribedEmail ? 'Subscribed' : 'Notify Me'}
                 </GlassButton>
               </form>

@@ -1,120 +1,87 @@
-"use client";
+'use client'
 
-import React, { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+// GlassSelect — a select whose list is one body of liquid glass with its trigger: it swells out
+// of the whole button, holds on by a neck that thins and snaps, and closes by the same motion
+// played backwards (GlassPopup, `glass-popup.tsx`).
+//
+//   <GlassSelect label="Role" placeholder="Pick a role" options={[{ value: 'admin', label: 'Admin' }]} />
+//
+// UI SDK owns the behaviour (keyboard, typeahead, focus, the top layer, positioning, ARIA); the
+// kit's engine owns the material. Needs @ui-sdk/core and @ui-sdk/react.
+// Without WebGL2 it is a plain frosted list.
 
-export interface GlassSelectOption {
-  value: string;
-  label: string;
-  disabled?: boolean;
+import { Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
+import type { CSSProperties, ReactNode } from 'react'
+
+import type { GlassTempo } from './engine'
+import { GlassPopupAnchor, GlassPopupSurface, useGlassPopup } from './glass-popup'
+
+export type GlassSelectOption = { value: string; label: ReactNode; disabled?: boolean }
+
+export type GlassSelectProps = {
+  label: ReactNode
+  options: GlassSelectOption[]
+  value?: string | null
+  defaultValue?: string | null
+  onValueChange?: (value: string | null) => void
+  placeholder?: string
+  disabled?: boolean
+  name?: string
+  /** `quick`: it opens in 250 ms and shuts in 200 (Emil Kowalski's timings for a list that opens), the same motion played faster. Default: the page's tempo (`setGlassTempo`), else `default`, the time it was made with. */
+  tempo?: GlassTempo
+  className?: string
 }
 
-export interface GlassSelectProps {
-  label?: string;
-  placeholder?: string;
-  options: GlassSelectOption[];
-  value: string | null;
-  onValueChange: (value: string) => void;
-  className?: string;
-}
-
-export function GlassSelect({
-  label,
-  placeholder = "Select an option",
-  options,
-  value,
-  onValueChange,
-  className,
-}: GlassSelectProps) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  const selected = options.find((o) => o.value === value);
-
-  useEffect(() => {
-    const onPointerDown = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, []);
+export function GlassSelect({ label, options, value, defaultValue, onValueChange, placeholder, disabled, name, tempo, className = '' }: GlassSelectProps) {
+  const popup = useGlassPopup({ matchWidth: true, tempo })
+  const controlled = value !== undefined ? { value } : {}
+  const initial = defaultValue !== undefined ? { defaultValue } : {}
 
   return (
-    <div ref={rootRef} className={cn("relative inline-block text-left", className)}>
-      {label && (
-        <span className="mb-1.5 block px-3 text-xs font-medium text-neutral-600 dark:text-neutral-400">
-          {label}
-        </span>
-      )}
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-        className={cn(
-          "apple-glass-surface flex h-11 min-w-[200px] w-full items-center justify-between gap-3 rounded-full px-4 text-sm font-medium",
-          "border border-white/65 dark:border-white/[0.15]",
-          "bg-white/55 dark:bg-neutral-900/55",
-          "text-neutral-900 dark:text-neutral-100",
-          "transition-all duration-300 ease-[cubic-bezier(0.22,1.28,0.36,1)] hover:bg-white/75 dark:hover:bg-neutral-800/75 active:scale-[0.97]"
-        )}
-      >
-        <span className={!selected ? "text-neutral-400 dark:text-neutral-500" : ""}>
-          {selected ? selected.label : placeholder}
-        </span>
-        <ChevronDown
-          className={cn(
-            "h-4 w-4 text-neutral-500 transition-transform duration-200",
-            open && "rotate-180"
-          )}
-        />
-      </button>
-
-      {open && (
-        <div
-          className={cn(
-            "apple-glass-surface animate-liquid-pour absolute left-0 right-0 z-50 mt-2 origin-top rounded-[22px] p-1.5",
-            "border border-white/70 dark:border-white/[0.16]",
-            "bg-white/75 dark:bg-neutral-900/75"
-          )}
+    <Select
+      {...controlled}
+      {...initial}
+      onValueChange={(next: unknown) => onValueChange?.((next as string | null) ?? null)}
+      placeholder={placeholder}
+      disabled={disabled}
+      name={name}
+    >
+      <div className={`flex w-64 flex-col gap-2 ${className}`}>
+        <SelectLabel className="text-sm font-medium text-neutral-900 dark:text-white">{label}</SelectLabel>
+        <SelectTrigger
+          data-glass-host=""
+          className="flex h-12 w-full cursor-pointer items-center justify-between rounded-full border border-black/10 bg-white/60 pr-4 pl-5 text-[15px] font-medium text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
         >
-          {options.map((opt, idx) => {
-            const isSelected = opt.value === value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                disabled={opt.disabled}
-                style={{ animationDelay: `${idx * 35}ms` }}
-                onClick={() => {
-                  if (opt.disabled) return;
-                  onValueChange(opt.value);
-                  setOpen(false);
-                }}
-                className={cn(
-                  "animate-liquid-item flex w-full items-center justify-between rounded-2xl px-3.5 py-2 text-left text-sm transition-colors",
-                  opt.disabled
-                    ? "cursor-not-allowed opacity-45 text-neutral-400"
-                    : "hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-neutral-800 dark:text-neutral-100",
-                  isSelected && "bg-black/[0.04] dark:bg-white/[0.06] font-semibold"
-                )}
-              >
-                <span>{opt.label}</span>
-                {isSelected && <Check className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-200" />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
+          <GlassPopupAnchor popup={popup} />
+          <SelectValue />
+          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 opacity-60">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </SelectTrigger>
+      </div>
+      <SelectContent
+        data-glass-popup=""
+        data-glass-skip=""
+        sideOffset={12}
+        className="rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+      >
+        <GlassPopupSurface popup={popup} />
+        <SelectList className="max-h-72 overflow-y-auto rounded-[18px] outline-none">
+          {options.map((o, i) => (
+            <SelectItem
+              key={o.value}
+              value={o.value}
+              disabled={o.disabled}
+              style={{ '--glass-i': i } as CSSProperties}
+              className="relative flex h-10 cursor-pointer items-center rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12"
+            >
+              {o.label}
+            </SelectItem>
+          ))}
+        </SelectList>
+      </SelectContent>
+    </Select>
+  )
 }
+
+export default GlassSelect

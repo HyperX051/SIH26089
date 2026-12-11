@@ -163,8 +163,7 @@ export default function RepairFlowRibbon() {
               <TechnicianPortrait match={current} />
               <div className="min-w-0 flex-1 text-left">
                 <div className="flex items-center justify-between gap-2">
-                  <GlassBadge className="py-0.5 px-2.5 text-[11px]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse" />
+                  <GlassBadge className="bg-[#2F5D50] text-white text-[11px]">
                     Matched
                   </GlassBadge>
                   <span className="text-xs font-mono font-semibold text-[#B86B4B] dark:text-[#C97B59]">

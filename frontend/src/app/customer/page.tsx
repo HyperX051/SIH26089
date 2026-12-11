@@ -10,9 +10,9 @@ import {
   GlassBadge,
   GlassButton,
   GlassCard,
-  GlassInput,
   GlassTabs,
 } from '@/components/liquid-glass';
+import { GlassInput } from '@/components/liquid-glass/glass-input';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 
@@ -143,8 +143,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
               {booking.serviceType.replace(/_/g, ' ')}
             </h2>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <GlassBadge>
-                <span className={`w-1.5 h-1.5 rounded-full ${statusCfg.dot}`} />
+              <GlassBadge className="bg-[#2F5D50] text-white text-[11px]">
                 {statusCfg.label}
               </GlassBadge>
               <span className="text-xs text-neutral-500 dark:text-neutral-400">{dateStr}</span>
@@ -416,9 +415,8 @@ export default function CustomerDashboard() {
 
         <div className="flex items-center gap-3">
           {activeCount > 0 && (
-            <GlassBadge className="hidden md:inline-flex">
-              <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 dark:bg-white animate-pulse" />
-              {activeCount} Active
+            <GlassBadge className="hidden md:inline-flex bg-[#2F5D50] text-white">
+              {`${activeCount} Active`}
             </GlassBadge>
           )}
           <button
@@ -508,8 +506,7 @@ export default function CustomerDashboard() {
                               <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                                 {booking.serviceType.replace(/_/g, ' ')}
                               </span>
-                              <GlassBadge className="py-0.5 px-2.5 text-[11px]">
-                                <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+                              <GlassBadge className="bg-[#2F5D50] text-white text-[11px]">
                                 {cfg.label}
                               </GlassBadge>
                             </div>
@@ -556,7 +553,7 @@ export default function CustomerDashboard() {
                 <div>
                   <p className="font-semibold text-lg">{user?.name || 'Customer'}</p>
                   <p className="text-xs text-neutral-500 mt-0.5">{user?.phone}</p>
-                  <GlassBadge className="mt-2 py-0.5 px-2.5 text-[11px]">Verified Account</GlassBadge>
+                  <GlassBadge className="mt-2 bg-[#2F5D50] text-white text-[11px]">Verified</GlassBadge>
                 </div>
               </GlassCard>
 
