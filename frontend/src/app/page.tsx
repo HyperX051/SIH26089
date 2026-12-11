@@ -42,7 +42,6 @@ import UPIPayment from '@/components/UPIPayment';
 import { useTheme } from 'next-themes';
 import { Field } from '@ui-sdk/react/field';
 import {
-  GlassBadge,
   GlassButton,
   GlassCard,
   GlassTabs,

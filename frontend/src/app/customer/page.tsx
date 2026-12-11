@@ -7,7 +7,6 @@ import { useAuthStore } from '@/store/useAuthStore';
 import Link from 'next/link';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import {
-  GlassBadge,
   GlassButton,
   GlassCard,
   GlassTabs,
@@ -143,9 +142,10 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
               {booking.serviceType.replace(/_/g, ' ')}
             </h2>
             <div className="flex items-center gap-2.5 flex-wrap">
-              <GlassBadge className="bg-[#2F5D50] text-white text-[11px]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                <span className={`w-1.5 h-1.5 rounded-full ${statusCfg.dot}`} />
                 {statusCfg.label}
-              </GlassBadge>
+              </span>
               <span className="text-xs text-neutral-500 dark:text-neutral-400">{dateStr}</span>
             </div>
           </div>
@@ -167,10 +167,14 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                   <p className="font-semibold text-neutral-900 dark:text-neutral-100">{booking.worker_name}</p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
                     {booking.worker_tier && (
-                      <GlassBadge className="py-0.5 px-2 text-[11px]">{booking.worker_tier}</GlassBadge>
+                      <span className="inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-white/70 dark:bg-neutral-800/70 px-2 py-0.5 text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+                        {booking.worker_tier}
+                      </span>
                     )}
                     {booking.worker_iti_certified && (
-                      <GlassBadge className="py-0.5 px-2 text-[11px]">ITI Certified</GlassBadge>
+                      <span className="inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                        ITI Certified
+                      </span>
                     )}
                     {booking.worker_rating > 0 && (
                       <span className="text-xs font-medium text-neutral-500">★ {Number(booking.worker_rating).toFixed(1)}</span>
@@ -415,9 +419,10 @@ export default function CustomerDashboard() {
 
         <div className="flex items-center gap-3">
           {activeCount > 0 && (
-            <GlassBadge className="hidden md:inline-flex bg-[#2F5D50] text-white">
-              {`${activeCount} Active`}
-            </GlassBadge>
+            <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse" />
+              {activeCount} Active
+            </span>
           )}
           <button
             onClick={() => setActiveTab('profile')}
@@ -506,9 +511,10 @@ export default function CustomerDashboard() {
                               <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                                 {booking.serviceType.replace(/_/g, ' ')}
                               </span>
-                              <GlassBadge className="bg-[#2F5D50] text-white text-[11px]">
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                                <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                                 {cfg.label}
-                              </GlassBadge>
+                              </span>
                             </div>
                             {booking.worker_name && (
                               <p className="text-xs text-neutral-500 truncate">Worker: {booking.worker_name}</p>
@@ -553,7 +559,9 @@ export default function CustomerDashboard() {
                 <div>
                   <p className="font-semibold text-lg">{user?.name || 'Customer'}</p>
                   <p className="text-xs text-neutral-500 mt-0.5">{user?.phone}</p>
-                  <GlassBadge className="mt-2 bg-[#2F5D50] text-white text-[11px]">Verified</GlassBadge>
+                  <span className="mt-2 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                    Verified Account
+                  </span>
                 </div>
               </GlassCard>
 

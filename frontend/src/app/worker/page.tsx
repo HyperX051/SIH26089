@@ -12,7 +12,6 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { Geolocation } from '@capacitor/geolocation';
 import { Capacitor } from '@capacitor/core';
 import {
-  GlassBadge,
   GlassButton,
   GlassCard,
   GlassTabs,
@@ -436,9 +435,10 @@ export default function WorkerDashboard() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <GlassBadge className="hidden sm:inline-flex bg-[#2F5D50] text-white">
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+            <span className={`w-1.5 h-1.5 rounded-full ${jobStatus === 'IDLE' ? 'bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse' : 'bg-neutral-500'}`} />
             {jobStatus === 'IDLE' ? 'Available' : 'On Job'}
-          </GlassBadge>
+          </span>
           {jobStatus !== 'IDLE' && jobStatus !== 'COMPLETED' && (
             <GlassButton
               size="sm"
@@ -504,7 +504,9 @@ export default function WorkerDashboard() {
             <div className="w-full lg:w-1/3 flex flex-col gap-5">
               {(!profile?.aadhaar_verified && !profile?.iti_certified) ? (
                 <GlassCard className="p-6 space-y-4">
-                  <GlassBadge>Verification Required</GlassBadge>
+                  <span className="inline-flex w-max items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#B86B4B]/12 dark:bg-[#C97B59]/15 px-3 py-1 text-xs font-medium text-[#B86B4B] dark:text-[#C97B59]">
+                    Verification Required
+                  </span>
                   <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     Upload your identity credentials and receive at least one verified badge before viewing and accepting jobs.
                   </p>
@@ -574,7 +576,9 @@ export default function WorkerDashboard() {
                                   Est. Payout: <span className="text-neutral-900 dark:text-white font-semibold">₹{job.estimated_wage}</span>
                                 </p>
                               </div>
-                              <GlassBadge>{job.address_text === 'IVR_REQUEST' ? 'IVR Booking' : 'New'}</GlassBadge>
+                              <span className="inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                                {job.address_text === 'IVR_REQUEST' ? 'IVR Booking' : 'New'}
+                              </span>
                             </div>
 
                             {job.address_text !== 'IVR_REQUEST' ? (
@@ -647,7 +651,9 @@ export default function WorkerDashboard() {
                   {jobStatus !== 'IDLE' && jobStatus !== 'COMPLETED' && (
                     <GlassCard className="p-6 space-y-5">
                       <div>
-                        <GlassBadge className="mb-2">Accepted Job</GlassBadge>
+                        <span className="mb-2 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                          Accepted Job
+                        </span>
                         <h2 className="text-xl font-semibold">{activeJobDetails?.service_type || 'Service'} Request</h2>
                       </div>
 
@@ -869,7 +875,9 @@ export default function WorkerDashboard() {
           <div className="max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-5 animate-calm-in">
             <GlassCard className="p-7 flex flex-col justify-between space-y-5">
               <div>
-                <GlassBadge className="mb-3 bg-[#2F5D50] text-white">Insurance</GlassBadge>
+                <span className="mb-3 inline-flex w-max items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                  Cooperative Health Insurance
+                </span>
                 <div className="flex items-center gap-2.5">
                   <span className="w-2.5 h-2.5 rounded-full bg-neutral-900 dark:bg-white animate-pulse" />
                   <h3 className="text-3xl font-semibold">Active</h3>
@@ -968,14 +976,18 @@ export default function WorkerDashboard() {
                     <p className="text-sm font-medium">Identity Verified</p>
                     <p className="text-xs text-neutral-500">Aadhar / KYC</p>
                   </div>
-                  <GlassBadge>{profile?.aadhaar_verified ? 'Verified' : 'Pending'}</GlassBadge>
+                  <span className="inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                    {profile?.aadhaar_verified ? 'Verified' : 'Pending'}
+                  </span>
                 </div>
                 <div className="flex justify-between items-center rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] p-4">
                   <div>
                     <p className="text-sm font-medium">Trade Certified</p>
                     <p className="text-xs text-neutral-500">ITI / NSQF</p>
                   </div>
-                  <GlassBadge>{profile?.iti_certified ? 'Verified' : 'Pending'}</GlassBadge>
+                  <span className="inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                    {profile?.iti_certified ? 'Verified' : 'Pending'}
+                  </span>
                 </div>
 
                 {profile?.approval_status === 'PENDING' ? (

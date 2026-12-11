@@ -7,7 +7,6 @@ import { useAuthStore } from '@/store/useAuthStore';
 import Link from 'next/link';
 import { Lock, Phone, User } from 'lucide-react';
 import {
-  GlassBadge,
   GlassButton,
   GlassCard,
   GlassTabs,
@@ -81,7 +80,9 @@ export default function CustomerLogin() {
 
       <GlassCard className="w-full max-w-md p-8 animate-calm-in">
         <div className="text-center mb-7">
-          <GlassBadge className="mb-3 bg-[#2F5D50] text-white">Customer</GlassBadge>
+          <span className="mb-3 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+            Household Access
+          </span>
           <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
             <FlipText hoverText="Book verified help fast.">Customer Portal</FlipText>
           </h1>

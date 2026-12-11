@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { GlassBadge, GlassCard } from "@/components/liquid-glass";
+import { GlassCard } from "@/components/liquid-glass";
 
 interface RepairMatch {
   id: string;
@@ -163,9 +163,10 @@ export default function RepairFlowRibbon() {
               <TechnicianPortrait match={current} />
               <div className="min-w-0 flex-1 text-left">
                 <div className="flex items-center justify-between gap-2">
-                  <GlassBadge className="bg-[#2F5D50] text-white text-[11px]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse" />
                     Matched
-                  </GlassBadge>
+                  </span>
                   <span className="text-xs font-mono font-semibold text-[#B86B4B] dark:text-[#C97B59]">
                     {current.basePrice}
                   </span>
