@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export interface FlipTextProps {
@@ -16,21 +16,34 @@ export default function FlipText({
   className,
   delayStepMs = 18,
 }: FlipTextProps) {
+  const [tapped, setTapped] = useState(false);
+
   if (hoverText && hoverText !== children) {
     return (
       <span
+        onClick={() => setTapped((prev) => !prev)}
         className={cn(
-          "group relative inline-grid items-center overflow-hidden cursor-default select-none align-bottom [perspective:900px] py-[0.14em] -my-[0.14em]",
+          "group relative inline-grid items-center overflow-hidden cursor-pointer select-none align-bottom [perspective:900px] py-[0.14em] -my-[0.14em]",
           className
         )}
         aria-label={`${children} — ${hoverText}`}
       >
-        <span className="col-start-1 row-start-1 inline-block leading-[1.2] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full group-hover:opacity-0 group-hover:blur-[2px] motion-reduce:transition-none">
+        <span
+          className={cn(
+            "col-start-1 row-start-1 inline-block leading-[1.2] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "group-hover:-translate-y-full group-hover:opacity-0 group-hover:blur-[2px]",
+            tapped && "-translate-y-full opacity-0 blur-[2px]"
+          )}
+        >
           {children}
         </span>
         <span
           aria-hidden="true"
-          className="col-start-1 row-start-1 inline-block leading-[1.2] translate-y-full opacity-0 blur-[2px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0 motion-reduce:transition-none"
+          className={cn(
+            "col-start-1 row-start-1 inline-block leading-[1.2] translate-y-full opacity-0 blur-[2px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-0",
+            tapped && "translate-y-0 opacity-100 blur-0"
+          )}
         >
           {hoverText}
         </span>
@@ -42,8 +55,9 @@ export default function FlipText({
 
   return (
     <span
+      onClick={() => setTapped((prev) => !prev)}
       className={cn(
-        "group inline-flex flex-wrap items-baseline cursor-default select-none",
+        "group inline-flex flex-wrap items-baseline cursor-pointer select-none",
         className
       )}
       aria-label={children}
@@ -57,13 +71,19 @@ export default function FlipText({
             className="relative inline-block overflow-hidden leading-[1.25] py-[0.08em] -my-[0.08em]"
           >
             <span
-              className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full motion-reduce:transition-none"
+              className={cn(
+                "inline-block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full",
+                tapped && "-translate-y-full"
+              )}
               style={{ transitionDelay: `${index * delayStepMs}ms` }}
             >
               {isSpace ? "\u00A0" : char}
             </span>
             <span
-              className="absolute inset-0 inline-block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 motion-reduce:transition-none"
+              className={cn(
+                "absolute inset-0 inline-block translate-y-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0",
+                tapped && "translate-y-0"
+              )}
               style={{ transitionDelay: `${index * delayStepMs}ms` }}
             >
               {isSpace ? "\u00A0" : char}

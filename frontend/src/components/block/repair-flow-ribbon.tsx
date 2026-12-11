@@ -67,7 +67,7 @@ function TechnicianPortrait({ match }: { match: RepairMatch }) {
   return (
     <div
       key={match.id}
-      className="relative flex items-center justify-center w-14 h-14 rounded-2xl border border-black/[0.08] dark:border-white/[0.12] bg-white/90 dark:bg-neutral-800/90 shadow-sm animate-calm-in shrink-0"
+      className="relative flex items-center justify-center w-14 h-14 rounded-2xl border border-white/60 dark:border-white/[0.14] bg-white/60 dark:bg-neutral-800/70 backdrop-blur-xl shadow-[0_4px_14px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.85)] animate-calm-in shrink-0"
     >
       <svg
         viewBox="0 0 64 64"
@@ -80,10 +80,10 @@ function TechnicianPortrait({ match }: { match: RepairMatch }) {
       >
         <path d="M20 24c0-7.5 5.4-13 12-13s12 5.5 12 13" className="fill-neutral-900/10 dark:fill-white/10" />
         <path d="M17 24h30" />
-        <circle cx="32" cy="29" r="8" className="fill-white dark:fill-neutral-900" />
+        <circle cx="32" cy="29" r="8" className="fill-white/80 dark:fill-neutral-900" />
         <path d="M16 54c1.5-9.5 7.5-14 16-14s14.5 4.5 16 14" className="fill-neutral-900/10 dark:fill-white/10" />
       </svg>
-      <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#B86B4B] text-white dark:bg-[#C97B59] flex items-center justify-center text-[10px] shadow-sm border border-[#FFFDF9] dark:border-neutral-900">
+      <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#B86B4B]/85 backdrop-blur-md text-white dark:bg-[#C97B59]/90 flex items-center justify-center text-[10px] shadow-sm border border-white/70 dark:border-neutral-900">
         {match.badge}
       </span>
     </div>
@@ -98,9 +98,6 @@ export default function RepairFlowRibbon() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
-
     let rafId = 0;
     let offset = 0;
     const totalCycle = REPAIR_MATCHES.length * ITEM_WIDTH;
@@ -110,7 +107,6 @@ export default function RepairFlowRibbon() {
       offset = (offset + speed) % totalCycle;
       const translateX = offset - totalCycle;
 
-      // Both tracks flow left -> center -> right in one continuous direction
       if (trackLeftRef.current) {
         trackLeftRef.current.style.transform = `translate3d(${translateX}px, 0, 0)`;
       }
@@ -134,18 +130,18 @@ export default function RepairFlowRibbon() {
   return (
     <section
       aria-label="Continuous live repair matching stream"
-      className="relative isolate w-full py-8"
+      className="relative isolate w-full py-6 md:py-8"
     >
       <div
-        className="relative mx-auto max-w-[1160px] overflow-hidden py-4"
+        className="relative mx-auto max-w-[1160px] overflow-hidden py-3"
         style={{
-          maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-          WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+          maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
         }}
       >
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-4">
-          {/* Left Stream: Incoming Repair Issues (flowing right into center) */}
-          <div className="hidden md:block overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 md:gap-4">
+          {/* Incoming Repair Issues (Liquid Glass pills — visible on BOTH mobile & desktop) */}
+          <div className="overflow-hidden">
             <div ref={trackLeftRef} className="flex items-center will-change-transform">
               {duplicated.map((item, i) => (
                 <div
@@ -153,7 +149,7 @@ export default function RepairFlowRibbon() {
                   style={{ width: `${ITEM_WIDTH}px` }}
                   className="shrink-0 pr-3"
                 >
-                  <div className="rounded-full border border-black/[0.08] dark:border-white/[0.12] bg-white/60 dark:bg-neutral-900/60 backdrop-blur-md px-4 py-2.5 text-xs font-medium text-neutral-600 dark:text-neutral-300 truncate shadow-sm">
+                  <div className="rounded-full border border-white/60 dark:border-white/[0.12] bg-white/50 dark:bg-neutral-900/55 backdrop-blur-xl px-4 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 truncate shadow-[0_4px_14px_rgba(0,0,0,0.04),inset_0_1px_0_rgba(255,255,255,0.8)]">
                     “{item.issue}”
                   </div>
                 </div>
@@ -161,9 +157,9 @@ export default function RepairFlowRibbon() {
             </div>
           </div>
 
-          {/* Center Glass Hub: Matched Trade */}
+          {/* Center Liquid Glass Hub */}
           <div className="relative z-10 flex justify-center px-2">
-            <GlassCard className="px-5 py-4 flex items-center gap-4 w-full max-w-[310px] bg-white/85 dark:bg-neutral-900/85">
+            <GlassCard className="px-5 py-4 flex items-center gap-4 w-full max-w-[310px] bg-white/65 dark:bg-neutral-900/70">
               <TechnicianPortrait match={current} />
               <div className="min-w-0 flex-1 text-left">
                 <div className="flex items-center justify-between gap-2">
@@ -188,8 +184,8 @@ export default function RepairFlowRibbon() {
             </GlassCard>
           </div>
 
-          {/* Right Stream: Matched Trades (continuing right out of center) */}
-          <div className="hidden md:block overflow-hidden">
+          {/* Outgoing Matched Trades (Liquid Glass tinted pills — visible on BOTH mobile & desktop) */}
+          <div className="overflow-hidden">
             <div ref={trackRightRef} className="flex items-center will-change-transform">
               {duplicated.map((item, i) => (
                 <div
@@ -197,9 +193,9 @@ export default function RepairFlowRibbon() {
                   style={{ width: `${ITEM_WIDTH}px` }}
                   className="shrink-0 pl-3"
                 >
-                  <div className="rounded-full bg-[#2F5D50] text-[#F6F4EF] dark:bg-[#3A7262] dark:text-white px-4 py-2.5 text-xs font-medium truncate shadow-sm flex items-center justify-between gap-2">
+                  <div className="rounded-full border border-[#2F5D50]/35 dark:border-[#7FB3A3]/30 bg-[#2F5D50]/75 dark:bg-[#3A7262]/75 backdrop-blur-xl text-[#F6F4EF] dark:text-white px-4 py-2.5 text-xs font-medium truncate shadow-[0_6px_18px_-4px_rgba(47,93,80,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center justify-between gap-2">
                     <span className="truncate">{item.role}</span>
-                    <span className="font-mono opacity-80 shrink-0">{item.eta}</span>
+                    <span className="font-mono opacity-85 shrink-0">{item.eta}</span>
                   </div>
                 </div>
               ))}

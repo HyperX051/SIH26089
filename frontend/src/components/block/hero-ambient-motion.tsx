@@ -11,12 +11,10 @@ export default function HeroAmbientMotion() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let animationId = 0;
     let width = 0;
     let height = 0;
 
-    // Subtle pointer luminance boost
     const pointer = { x: -1, y: -1, active: false };
 
     const resize = () => {
@@ -49,9 +47,7 @@ export default function HeroAmbientMotion() {
 
     let time = 0;
 
-    // Smooth looping 2D luminance field (0..1)
     const sampleLuminance = (nx: number, ny: number, t: number) => {
-      // Three drifting soft metaball-like brightness sources
       const b1x = 0.35 + Math.sin(t * 0.55) * 0.22;
       const b1y = 0.42 + Math.cos(t * 0.42) * 0.18;
       const d1 = Math.hypot(nx - b1x, ny - b1y);
@@ -60,7 +56,6 @@ export default function HeroAmbientMotion() {
       const b2y = 0.58 + Math.sin(t * 0.61) * 0.18;
       const d2 = Math.hypot(nx - b2x, ny - b2y);
 
-      // Gentle radial wave from center (like local dispatch pulse)
       const dc = Math.hypot(nx - 0.5, ny - 0.48);
       const wave = 0.5 + 0.5 * Math.sin(dc * 14 - t * 1.4);
 
@@ -78,10 +73,7 @@ export default function HeroAmbientMotion() {
     };
 
     const draw = () => {
-      if (!reducedMotion) {
-        time += 0.016;
-      }
-
+      time += 0.016;
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
@@ -102,10 +94,8 @@ export default function HeroAmbientMotion() {
           const nx = x / Math.max(1, width);
 
           const lum = sampleLuminance(nx, ny, time);
-
-          // Radius and opacity react directly to luminance
-          const radius = 0.75 + lum * 2.75;
-          const alpha = (isDark ? 0.05 : 0.045) + lum * (isDark ? 0.26 : 0.24);
+          const radius = 0.8 + lum * 2.8;
+          const alpha = (isDark ? 0.06 : 0.055) + lum * (isDark ? 0.28 : 0.26);
 
           ctx.beginPath();
           ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -114,12 +104,10 @@ export default function HeroAmbientMotion() {
         }
       }
 
-      if (!reducedMotion) {
-        animationId = requestAnimationFrame(draw);
-      }
+      animationId = requestAnimationFrame(draw);
     };
 
-    draw();
+    animationId = requestAnimationFrame(draw);
 
     return () => {
       window.removeEventListener("resize", resize);
