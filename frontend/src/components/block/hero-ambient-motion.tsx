@@ -14,21 +14,25 @@ export default function HeroAmbientMotion() {
     let animationId = 0;
     let width = 0;
     let height = 0;
+    let isMobile = false;
 
     const pointer = { x: -1, y: -1, active: false };
 
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = parent.clientWidth;
       height = parent.clientHeight;
+      isMobile = width < 768;
+      // Cap DPR to 1 on mobile so canvas stays silky-fast without GPU bottlenecks
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const onPointerMove = (e: MouseEvent) => {
+      if (isMobile) return;
       const rect = canvas.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
       const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
@@ -46,6 +50,7 @@ export default function HeroAmbientMotion() {
     window.addEventListener("mousemove", onPointerMove, { passive: true });
 
     let time = 0;
+    let lastFrameTime = 0;
 
     const sampleLuminance = (nx: number, ny: number, t: number) => {
       const b1x = 0.35 + Math.sin(t * 0.55) * 0.22;
@@ -72,14 +77,22 @@ export default function HeroAmbientMotion() {
       return Math.min(1, Math.max(0, lum));
     };
 
-    const draw = () => {
-      time += 0.016;
+    const draw = (now: number) => {
+      animationId = requestAnimationFrame(draw);
+
+      // Throttle to ~25fps on mobile, ~60fps on desktop
+      const minDelta = isMobile ? 40 : 16;
+      if (now - lastFrameTime < minDelta) return;
+      lastFrameTime = now;
+
+      time += isMobile ? 0.028 : 0.016;
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
       const dotRgb = isDark ? "214, 199, 178" : "47, 93, 80";
 
-      const spacing = 20;
+      // Wider dot spacing on mobile = ~50% fewer draw calls
+      const spacing = isMobile ? 28 : 20;
       const cols = Math.ceil(width / spacing);
       const rows = Math.ceil(height / spacing);
       const offsetX = (width - (cols - 1) * spacing) * 0.5;
@@ -94,7 +107,7 @@ export default function HeroAmbientMotion() {
           const nx = x / Math.max(1, width);
 
           const lum = sampleLuminance(nx, ny, time);
-          const radius = 0.8 + lum * 2.8;
+          const radius = 0.8 + lum * 2.6;
           const alpha = (isDark ? 0.06 : 0.055) + lum * (isDark ? 0.28 : 0.26);
 
           ctx.beginPath();
@@ -103,8 +116,6 @@ export default function HeroAmbientMotion() {
           ctx.fill();
         }
       }
-
-      animationId = requestAnimationFrame(draw);
     };
 
     animationId = requestAnimationFrame(draw);

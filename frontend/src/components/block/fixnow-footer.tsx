@@ -67,9 +67,9 @@ function Tree({ cx, baseY, h = 58 }: { cx: number; baseY: number; h?: number }) 
 
 export default function FixNowFooter() {
   return (
-    <footer className="relative w-full border-t border-[#E5DFD3] dark:border-white/[0.08] bg-[#F6F4EF] dark:bg-[#121211] pt-12 overflow-hidden">
-      <div className="max-w-[1160px] mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8">
+    <footer className="relative w-full border-t border-[#E5DFD3] dark:border-white/[0.08] bg-[#F6F4EF] dark:bg-[#121211] pt-8 sm:pt-12 overflow-hidden">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-6 sm:pb-8">
           <div className="md:col-span-5 space-y-3">
             <FixNowLogo />
             <p className="text-sm text-neutral-600 dark:text-neutral-400 max-w-sm leading-relaxed">
@@ -159,23 +159,23 @@ export default function FixNowFooter() {
       </div>
 
       {/* Cooperative City Pulse: Staggered Badges + Detailed Architectural Line-Art Neighbourhood */}
-      <div className="relative w-full select-none pt-2">
+      <div className="relative w-full select-none pt-1">
         {/* Staggered floating trade badges */}
-        <div className="relative z-10 max-w-[1160px] mx-auto px-4 grid grid-cols-5 gap-2 sm:gap-4 items-start">
+        <div className="relative z-10 max-w-[1160px] mx-auto px-2 sm:px-4 grid grid-cols-5 gap-1 sm:gap-4 items-start">
           {SKYLINE_PINS.map(({ id, label, tone, offset, Icon }) => {
             const isSage = tone === "sage";
             return (
               <div key={id} className={`flex flex-col items-center group ${offset}`}>
                 <span
-                  className={`flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl border shadow-md transition-transform duration-300 group-hover:-translate-y-1 ${
+                  className={`flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-xl border shadow-md transition-transform duration-300 group-hover:-translate-y-1 ${
                     isSage
                       ? "bg-[#2F5D50] text-[#F6F4EF] border-white/40 dark:bg-[#D6C7B2] dark:text-[#121211] dark:border-white/25"
                       : "bg-[#B86B4B] text-white border-white/40 dark:bg-[#C97B59] dark:text-white dark:border-white/25"
                   }`}
                 >
-                  <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <Icon className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </span>
-                <span className="mt-2 rounded-full bg-white/85 dark:bg-neutral-900/85 border border-[#D4CBB8] dark:border-white/[0.16] px-2.5 sm:px-3.5 py-0.5 text-[10px] sm:text-[11px] font-medium text-neutral-800 dark:text-neutral-200 shadow-sm whitespace-nowrap">
+                <span className="mt-1.5 sm:mt-2 rounded-full bg-white/85 dark:bg-neutral-900/85 border border-[#D4CBB8] dark:border-white/[0.16] px-1.5 sm:px-3.5 py-0.5 text-[9px] sm:text-[11px] font-medium text-neutral-800 dark:text-neutral-200 shadow-sm whitespace-nowrap">
                   {label}
                 </span>
               </div>
@@ -184,7 +184,7 @@ export default function FixNowFooter() {
         </div>
 
         {/* Detailed Architectural Neighbourhood Line-Art SVG */}
-        <div className="relative w-full h-36 sm:h-48 -mt-4">
+        <div className="relative w-full h-24 sm:h-48 -mt-3 sm:-mt-4">
           <svg
             viewBox="0 0 1440 210"
             preserveAspectRatio="xMidYMax slice"

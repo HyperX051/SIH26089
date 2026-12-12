@@ -481,10 +481,10 @@ export default function Home() {
   const getMinDate = () => new Date().toISOString().slice(0, 16);
 
   return (
-    <div className="min-h-screen bg-[#F6F4EF] dark:bg-[#121211] font-sans text-[#1E2421] dark:text-[#F6F4EF] transition-colors duration-300">
+    <div className="min-h-screen overflow-x-hidden bg-[#F6F4EF] dark:bg-[#121211] font-sans text-[#1E2421] dark:text-[#F6F4EF] transition-colors duration-300">
       {/* Calm Frosted Navbar */}
       <header className="fixed top-0 w-full z-50 bg-[#F6F4EF]/85 dark:bg-[#121211]/85 backdrop-blur-xl border-b border-[#E5DFD3] dark:border-white/[0.08]">
-        <div className="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="max-w-[1160px] mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
           <button
             type="button"
             onClick={() => {
@@ -583,32 +583,32 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="pt-28 pb-24 px-6 max-w-[1160px] mx-auto min-h-[calc(100vh-64px)]">
+      <main className="pt-20 sm:pt-28 pb-14 sm:pb-24 px-4 sm:px-6 max-w-[1160px] mx-auto min-h-[calc(100vh-64px)]">
         {/* LANDING PAGE (when no service is selected) */}
         {!selectedService && bookingStatus === 'IDLE' && (
-          <div className="space-y-24">
+          <div className="space-y-12 sm:space-y-20">
             {/* Hero Section */}
-            <section className="relative isolate flex flex-col items-center text-center pt-10 pb-14">
+            <section className="relative isolate flex flex-col items-center text-center pt-4 sm:pt-10 pb-6 sm:pb-12">
               <HeroAmbientMotion />
               <SubtleGrid />
 
-              <span className="mb-6 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#FFFDF9]/80 dark:bg-neutral-900/70 backdrop-blur-md px-3.5 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#D6C7B2] shadow-sm">
+              <span className="mb-4 sm:mb-6 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#FFFDF9]/80 dark:bg-neutral-900/70 backdrop-blur-md px-3 py-1 text-[11px] sm:text-xs font-medium text-[#2F5D50] dark:text-[#D6C7B2] shadow-sm">
                 Cooperative Local Services · Tier 2 &amp; 3 Cities
               </span>
 
-              <h1 className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.25] text-neutral-900 dark:text-neutral-50 animate-calm-in">
+              <h1 className="max-w-3xl text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.2] text-neutral-900 dark:text-neutral-50 animate-calm-in">
                 Trusted local repairs,{' '}
                 <FlipText hoverText="with upfront pricing." className="text-[#2F5D50] dark:text-[#D6C7B2]">
                   without the guesswork.
                 </FlipText>
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
+              <p className="mt-3.5 sm:mt-5 max-w-2xl text-sm sm:text-lg leading-relaxed text-neutral-600 dark:text-neutral-400">
                 FixNow connects households with verified plumbers, electricians, and technicians nearby—with upfront base wages, receipt-verified material bills, and live arrival tracking.
               </p>
 
               {/* Hero GlassSearch */}
-              <div className="mt-9 mx-auto flex w-full max-w-md justify-center">
+              <div className="mt-6 sm:mt-9 mx-auto flex w-full max-w-md justify-center">
                 <GlassSearch
                   label="Search"
                   placeholder="Search"
@@ -619,7 +619,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
                 <GlassButton
                   size="lg"
                   material="tinted"
@@ -648,9 +648,10 @@ export default function Home() {
                   {ROLE_CONTENT[audienceTab].intro}
                 </p>
 
-                <div className="mt-6">
+                <div className="mt-5 sm:mt-6 max-w-full overflow-x-auto pb-1">
                   <GlassTabs
                     aria-label="FixNow roles"
+                    size="sm"
                     value={audienceTab}
                     onValueChange={setAudienceTab}
                     options={[
@@ -662,21 +663,24 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-5">
                 {ROLE_CONTENT[audienceTab].cards.map((card) => (
-                  <GlassCard key={card.step} className="p-6 flex flex-col justify-between">
+                  <div
+                    key={card.step}
+                    className="rounded-[22px] border border-[#E5DFD3] dark:border-white/[0.12] bg-[#FFFDF9]/75 dark:bg-neutral-900/65 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between shadow-sm"
+                  >
                     <div>
-                      <span className="inline-block text-xs font-mono font-semibold text-[#B86B4B] dark:text-[#C97B59] mb-3">
+                      <span className="inline-block text-xs font-mono font-semibold text-[#B86B4B] dark:text-[#C97B59] mb-2">
                         STEP {card.step}
                       </span>
-                      <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                      <h3 className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-neutral-100">
                         {card.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                      <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                         {card.body}
                       </p>
                     </div>
-                  </GlassCard>
+                  </div>
                 ))}
               </div>
             </section>
@@ -775,7 +779,7 @@ export default function Home() {
                 </GlassButton>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
                 {displayedCategories.map((service) => (
                   <button
                     key={service.id}
@@ -789,19 +793,19 @@ export default function Home() {
                     }}
                     className="text-left group focus:outline-none"
                   >
-                    <GlassCard className="p-5 h-full flex flex-col items-center text-center justify-between group-hover:-translate-y-0.5 group-hover:border-neutral-400/50 dark:group-hover:border-neutral-500/50">
-                      <div className="mb-3 rounded-2xl bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/10 p-3 text-[#2F5D50] dark:text-[#D6C7B2] transition-colors group-hover:bg-[#2F5D50] group-hover:text-[#F6F4EF] dark:group-hover:bg-[#B86B4B] dark:group-hover:text-white">
+                    <div className="rounded-[20px] border border-[#E5DFD3] dark:border-white/[0.12] bg-[#FFFDF9]/75 dark:bg-neutral-900/65 backdrop-blur-md p-3.5 sm:p-5 h-full flex flex-col items-center text-center justify-between shadow-sm transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:border-[#2F5D50]/40 dark:group-hover:border-[#D6C7B2]/40">
+                      <div className="mb-2.5 rounded-xl bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/10 p-2.5 sm:p-3 text-[#2F5D50] dark:text-[#D6C7B2] transition-colors group-hover:bg-[#2F5D50] group-hover:text-[#F6F4EF] dark:group-hover:bg-[#B86B4B] dark:group-hover:text-white">
                         {service.icon}
                       </div>
                       <div>
-                        <h3 className="font-medium text-sm text-neutral-900 dark:text-neutral-100">
+                        <h3 className="font-medium text-xs sm:text-sm text-neutral-900 dark:text-neutral-100">
                           {service.name}
                         </h3>
-                        <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                        <p className="mt-0.5 text-[11px] sm:text-xs text-neutral-500 dark:text-neutral-400">
                           From ₹{service.basePrice}
                         </p>
                       </div>
-                    </GlassCard>
+                    </div>
                   </button>
                 ))}
               </div>
