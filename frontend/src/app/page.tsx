@@ -65,6 +65,7 @@ import HeroAmbientMotion from '@/components/block/hero-ambient-motion';
 import RepairFlowRibbon from '@/components/block/repair-flow-ribbon';
 import FixNowLogo from '@/components/block/fixnow-logo';
 import AiTriggerOrb from '@/components/block/ai-trigger-orb';
+import FixNowFooter from '@/components/block/fixnow-footer';
 
 const DynamicMapPicker = dynamic(() => import('@/components/MapPicker'), { ssr: false });
 
@@ -1156,6 +1157,8 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      {!selectedService && bookingStatus === 'IDLE' && <FixNowFooter />}
 
       <AiTriggerOrb
         onSelectService={(serviceId) => {
