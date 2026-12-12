@@ -15,6 +15,7 @@ import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { toast } from '@/components/liquid-glass/glass-toast';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
+import DashboardThemeToggle from '@/components/block/dashboard-theme-toggle';
 
 // ─── Calm Neutral Status Config ────────────────────────────────────────────
 const STATUS_CONFIG: Record<string, { label: string; dot: string }> = {
@@ -418,7 +419,8 @@ export default function CustomerDashboard() {
           />
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <DashboardThemeToggle scope="customer" />
           {activeCount > 0 && (
             <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse" />

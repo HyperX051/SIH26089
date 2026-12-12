@@ -12,6 +12,7 @@ import { GlassButton, GlassCard } from '@/components/liquid-glass';
 import { toast } from '@/components/liquid-glass/glass-toast';
 import FixNowLogo from '@/components/block/fixnow-logo';
 import FlipText from '@/components/block/flip-text';
+import DashboardThemeToggle from '@/components/block/dashboard-theme-toggle';
 
 const MapPicker = dynamic(() => import('@/components/MapPicker'), { ssr: false });
 
@@ -230,7 +231,8 @@ export default function AdminApp() {
           <FixNowLogo suffix="Admin" />
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <DashboardThemeToggle scope="admin" />
           <LanguageSwitcher compact />
           <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/12 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#D6C7B2]">
             <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#C97B59] animate-pulse" />
