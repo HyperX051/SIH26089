@@ -77,19 +77,64 @@ export default function FixNowFooter() {
         </div>
       </div>
 
-      {/* Giant Masked Edge-to-Edge Wordmark (Sarvam-style) */}
+      {/* Giant Edge-to-Edge Wordmark Masked with User's 4 Trade Illustrations */}
       <div className="w-full select-none overflow-hidden pt-2" aria-hidden="true">
-        <div
-          className="w-full text-center font-bold tracking-[-0.045em] leading-[0.8] bg-cover bg-center bg-clip-text text-transparent"
-          style={{
-            fontSize: "clamp(5.5rem, 23vw, 22rem)",
-            backgroundImage: "url('/images/fixnow-footer-texture.jpg')",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
+        <svg
+          viewBox="0 0 1200 260"
+          className="w-full h-auto block"
+          preserveAspectRatio="xMidYMax slice"
         >
-          FixNow
-        </div>
+          <defs>
+            <clipPath id="fixnow-wordmark-clip">
+              <text
+                x="600"
+                y="245"
+                textAnchor="middle"
+                fontFamily="ui-sans-serif, system-ui, -apple-system, sans-serif"
+                fontWeight="800"
+                fontSize="295"
+                letterSpacing="-12"
+              >
+                FixNow
+              </text>
+            </clipPath>
+          </defs>
+
+          <g clipPath="url(#fixnow-wordmark-clip)">
+            <image
+              href="/images/footer/electrician.jpg"
+              x="0"
+              y="0"
+              width="300"
+              height="260"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <image
+              href="/images/footer/painter.png"
+              x="300"
+              y="0"
+              width="300"
+              height="260"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <image
+              href="/images/footer/mechanic.png"
+              x="600"
+              y="0"
+              width="300"
+              height="260"
+              preserveAspectRatio="xMidYMid slice"
+            />
+            <image
+              href="/images/footer/plumber.jpg"
+              x="900"
+              y="0"
+              width="300"
+              height="260"
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </g>
+        </svg>
       </div>
     </footer>
   );
