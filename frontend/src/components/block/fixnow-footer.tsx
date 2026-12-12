@@ -15,11 +15,11 @@ import {
 import FixNowLogo from "@/components/block/fixnow-logo";
 
 const SKYLINE_PINS = [
-  { id: "plumb", label: "Plumbing", left: "12%", bottom: "62%", tone: "sage", Icon: Wrench },
-  { id: "elec", label: "Electrician", left: "30%", bottom: "74%", tone: "clay", Icon: Zap },
-  { id: "ac", label: "AC Repair", left: "50%", bottom: "66%", tone: "sage", Icon: ThermometerSnowflake },
-  { id: "carp", label: "Carpentry", left: "70%", bottom: "76%", tone: "clay", Icon: Hammer },
-  { id: "paint", label: "Painting", left: "87%", bottom: "60%", tone: "sage", Icon: Paintbrush },
+  { id: "plumb", label: "Plumbing", tone: "sage", Icon: Wrench },
+  { id: "elec", label: "Electrician", tone: "clay", Icon: Zap },
+  { id: "ac", label: "AC Repair", tone: "sage", Icon: ThermometerSnowflake },
+  { id: "carp", label: "Carpentry", tone: "clay", Icon: Hammer },
+  { id: "paint", label: "Painting", tone: "sage", Icon: Paintbrush },
 ];
 
 export default function FixNowFooter() {
@@ -95,8 +95,8 @@ export default function FixNowFooter() {
         </div>
 
         {/* Frosted Glass Trust Bar */}
-        <div className="flex justify-center pb-6">
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-white/65 dark:bg-neutral-900/65 backdrop-blur-xl px-5 py-2.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 shadow-sm">
+        <div className="flex justify-center pb-8">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-full border border-[#D8D0C0] dark:border-white/[0.16] bg-white/75 dark:bg-neutral-900/75 backdrop-blur-xl px-5 py-2.5 text-xs font-medium text-neutral-800 dark:text-neutral-200 shadow-sm">
             <span className="inline-flex items-center gap-1.5">
               <Receipt className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#D6C7B2]" />
               0% Hidden Markup
@@ -115,54 +115,81 @@ export default function FixNowFooter() {
         </div>
       </div>
 
-      {/* Cooperative City Pulse Skyline + Highly Visible Trade Pins */}
-      <div className="relative w-full h-36 sm:h-44 select-none overflow-hidden">
-        {/* Minimalist Neighbourhood House Skyline Silhouette */}
-        <svg
-          viewBox="0 0 1200 160"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-full text-[#E5DFD3] dark:text-white/[0.08]"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M0 160V118h46V92l34-26 34 26v26h32V74h58v44h38V86l38-30 38 30v32h34V62h72v56h30V96l32-24 32 24v22h42V70h64v48h36V88l36-28 36 28v30h34V68h68v50h36V94l34-24 34 24v24h42V76h58v42h44V160H0z" />
-        </svg>
-
-        {/* Visible Glowing Trade Dispatch Pins */}
-        <div className="relative max-w-[1160px] mx-auto h-full">
-          {SKYLINE_PINS.map(({ id, label, left, bottom, tone, Icon }) => {
+      {/* Cooperative City Pulse: Unclipped Aligned Pins + High-Contrast Houses */}
+      <div className="relative w-full select-none pt-4">
+        {/* Evenly spaced, unclipped trade pin row */}
+        <div className="relative z-10 max-w-[1100px] mx-auto px-4 grid grid-cols-5 gap-2 sm:gap-4">
+          {SKYLINE_PINS.map(({ id, label, tone, Icon }) => {
             const isSage = tone === "sage";
             return (
-              <div
-                key={id}
-                style={{ left, bottom }}
-                className="absolute -translate-x-1/2 flex flex-col items-center group"
-              >
+              <div key={id} className="flex flex-col items-center group">
                 <div className="relative flex items-center justify-center">
                   <span
-                    className={`absolute -inset-1.5 rounded-full animate-ping opacity-45 ${
+                    className={`absolute -inset-1.5 rounded-2xl animate-ping opacity-30 ${
                       isSage
                         ? "bg-[#2F5D50] dark:bg-[#D6C7B2]"
                         : "bg-[#B86B4B] dark:bg-[#C97B59]"
                     }`}
-                    style={{ animationDuration: "2.8s" }}
+                    style={{ animationDuration: "3s" }}
                   />
                   <span
-                    className={`relative flex h-10 w-10 items-center justify-center rounded-2xl border shadow-md backdrop-blur-xl transition-transform duration-300 group-hover:-translate-y-1 ${
+                    className={`relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl border shadow-md transition-transform duration-300 group-hover:-translate-y-1 ${
                       isSage
-                        ? "bg-[#2F5D50] text-[#F6F4EF] border-white/40 dark:bg-[#D6C7B2] dark:text-[#121211]"
-                        : "bg-[#B86B4B] text-white border-white/40 dark:bg-[#C97B59] dark:text-white"
+                        ? "bg-[#2F5D50] text-[#F6F4EF] border-white/50 dark:bg-[#D6C7B2] dark:text-[#121211] dark:border-white/25"
+                        : "bg-[#B86B4B] text-white border-white/50 dark:bg-[#C97B59] dark:text-white dark:border-white/25"
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </span>
                 </div>
-                <span className="mt-1.5 hidden sm:inline-block rounded-full bg-white/85 dark:bg-neutral-900/85 border border-[#E5DFD3] dark:border-white/[0.12] px-2.5 py-0.5 text-[10px] font-semibold text-neutral-700 dark:text-neutral-200 shadow-sm">
+                <span className="mt-2 rounded-full bg-white/90 dark:bg-neutral-900/90 border border-[#D4CBB8] dark:border-white/[0.16] px-2 sm:px-3 py-0.5 text-[10px] sm:text-[11px] font-semibold text-neutral-800 dark:text-neutral-200 shadow-sm whitespace-nowrap">
                   {label}
                 </span>
+                {/* Dotted stem connecting badge to rooftop */}
+                <span className="h-5 sm:h-7 w-px border-l border-dashed border-[#9E937E] dark:border-[#6B6356]" />
               </div>
             );
           })}
+        </div>
+
+        {/* Full-Width High-Contrast Architectural Neighbourhood SVG */}
+        <div className="relative w-full h-24 sm:h-32 -mt-2">
+          <svg
+            viewBox="0 0 1440 160"
+            preserveAspectRatio="none"
+            className="w-full h-full block"
+            aria-hidden="true"
+          >
+            {/* Main neighbourhood silhouettes with crisp roof/wall strokes */}
+            <path
+              d="M0 160V98h68V64l48-34 48 34v34h44V52h86v46h42V66l52-36 52 36v32h40V46h94v52h44V68l48-34 48 34v30h46V52h92v46h44V66l50-36 50 36v32h44V48h92v50h46V68l48-34 48 34v30h48V56h86v42h44V160H0z"
+              className="fill-[#D4CBB8] stroke-[#9E937E] dark:fill-[#23221F] dark:stroke-[#6B6356]"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            {/* Warm lit windows across the neighbourhood */}
+            <g className="fill-[#F7E8C8] dark:fill-[#D49E54]/80">
+              <rect x="98" y="88" width="16" height="20" rx="2" />
+              <rect x="122" y="88" width="16" height="20" rx="2" />
+              <rect x="232" y="76" width="18" height="22" rx="2" />
+              <rect x="262" y="76" width="18" height="22" rx="2" />
+              <rect x="372" y="88" width="18" height="22" rx="2" />
+              <rect x="402" y="88" width="18" height="22" rx="2" />
+              <rect x="510" y="72" width="18" height="22" rx="2" />
+              <rect x="542" y="72" width="18" height="22" rx="2" />
+              <rect x="656" y="88" width="16" height="20" rx="2" />
+              <rect x="684" y="88" width="16" height="20" rx="2" />
+              <rect x="794" y="76" width="18" height="22" rx="2" />
+              <rect x="824" y="76" width="18" height="22" rx="2" />
+              <rect x="932" y="88" width="18" height="22" rx="2" />
+              <rect x="962" y="88" width="18" height="22" rx="2" />
+              <rect x="1074" y="74" width="18" height="22" rx="2" />
+              <rect x="1104" y="74" width="18" height="22" rx="2" />
+              <rect x="1216" y="88" width="16" height="20" rx="2" />
+              <rect x="1244" y="88" width="16" height="20" rx="2" />
+              <rect x="1352" y="80" width="18" height="22" rx="2" />
+            </g>
+          </svg>
         </div>
       </div>
     </footer>
