@@ -163,8 +163,8 @@ export default function RepairFlowRibbon() {
               <TechnicianPortrait match={current} />
               <div className="min-w-0 flex-1 text-left">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#D6C7B2]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#C97B59] animate-pulse" />
                     Matched
                   </span>
                   <span className="text-xs font-mono font-semibold text-[#B86B4B] dark:text-[#C97B59]">
@@ -193,7 +193,7 @@ export default function RepairFlowRibbon() {
                   style={{ width: `${ITEM_WIDTH}px` }}
                   className="shrink-0 pl-3"
                 >
-                  <div className="rounded-full border border-[#2F5D50]/35 dark:border-[#7FB3A3]/30 bg-[#2F5D50]/75 dark:bg-[#3A7262]/75 backdrop-blur-xl text-[#F6F4EF] dark:text-white px-4 py-2.5 text-xs font-medium truncate shadow-[0_6px_18px_-4px_rgba(47,93,80,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center justify-between gap-2">
+                  <div className="rounded-full border border-[#2F5D50]/35 dark:border-[#C97B59]/40 bg-[#2F5D50]/75 dark:bg-[#B86B4B]/80 backdrop-blur-xl text-[#F6F4EF] dark:text-white px-4 py-2.5 text-xs font-medium truncate shadow-[0_6px_18px_-4px_rgba(47,93,80,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center justify-between gap-2">
                     <span className="truncate">{item.role}</span>
                     <span className="font-mono opacity-85 shrink-0">{item.eta}</span>
                   </div>

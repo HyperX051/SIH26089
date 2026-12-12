@@ -77,7 +77,7 @@ export default function HeroAmbientMotion() {
       ctx.clearRect(0, 0, width, height);
 
       const isDark = document.documentElement.classList.contains("dark");
-      const dotRgb = isDark ? "154, 199, 185" : "47, 93, 80";
+      const dotRgb = isDark ? "214, 199, 178" : "47, 93, 80";
 
       const spacing = 20;
       const cols = Math.ceil(width / spacing);

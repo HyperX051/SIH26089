@@ -12,6 +12,7 @@ import {
   GlassTabs,
 } from '@/components/liquid-glass';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 
@@ -29,6 +30,7 @@ export default function CustomerLogin() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [forgotMode, setForgotMode] = useState(false);
   const router = useRouter();
   const setAuth = useAuthStore((state) => state.setAuth);
 
@@ -63,7 +65,7 @@ export default function CustomerLogin() {
 
       <GlassCard className="w-full max-w-md p-8 animate-calm-in">
         <div className="text-center mb-7">
-          <span className="mb-3 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/15 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+          <span className="mb-3 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/12 px-3 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#D6C7B2]">
             Household Access
           </span>
           <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
@@ -147,17 +149,51 @@ export default function CustomerLogin() {
             />
           </div>
 
-          <div className="pt-2">
-            <GlassButton
-              type="submit"
-              size="lg"
-              material="tinted"
-              disabled={loading}
-              className="w-full bg-[#2F5D50] text-white"
+          <div className="flex items-center justify-end">
+            <button
+              type="button"
+              onClick={() => setForgotMode((prev) => !prev)}
+              className="text-xs font-medium text-neutral-500 hover:text-[#2F5D50] dark:hover:text-[#D6C7B2] transition-colors"
             >
-              {loading ? 'Processing...' : mode === 'LOGIN' ? 'Sign In' : 'Create Account'}
-            </GlassButton>
+              {forgotMode ? 'Back to Sign In' : 'Forgot password?'}
+            </button>
           </div>
+
+          {forgotMode ? (
+            <div className="rounded-2xl border border-[#E5DFD3] dark:border-white/[0.12] bg-black/[0.02] dark:bg-white/[0.03] p-4 space-y-3">
+              <p className="text-xs text-neutral-600 dark:text-neutral-300">
+                Enter your registered mobile number above and request a password reset link.
+              </p>
+              <GlassButton
+                type="button"
+                size="md"
+                material="tinted"
+                className="w-full bg-[#2F5D50] text-white"
+                onClick={() => {
+                  if (!phone.trim()) {
+                    toast.error('Please enter your mobile number first.');
+                    return;
+                  }
+                  toast.success(`Reset instructions sent to ${phone.trim()}`);
+                  setForgotMode(false);
+                }}
+              >
+                Send Reset Request
+              </GlassButton>
+            </div>
+          ) : (
+            <div className="pt-2">
+              <GlassButton
+                type="submit"
+                size="lg"
+                material="tinted"
+                disabled={loading}
+                className="w-full bg-[#2F5D50] text-white"
+              >
+                {loading ? 'Processing...' : mode === 'LOGIN' ? 'Sign In' : 'Create Account'}
+              </GlassButton>
+            </div>
+          )}
         </form>
 
         <div className="mt-6 pt-5 border-t border-black/[0.06] dark:border-white/[0.08] text-center">

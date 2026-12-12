@@ -59,6 +59,7 @@ import {
 } from '@/components/liquid-glass/glass-menu';
 import { GlassSearch, type GlassSearchLayer } from '@/components/liquid-glass/glass-search';
 import { GlassSelect } from '@/components/liquid-glass/glass-select';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import FlipText from '@/components/block/flip-text';
 import HeroAmbientMotion from '@/components/block/hero-ambient-motion';
 import RepairFlowRibbon from '@/components/block/repair-flow-ribbon';
@@ -394,16 +395,16 @@ export default function Home() {
       return;
     }
     if (!problemDescription.trim() || !selectedService) {
-      alert('Please describe the problem before booking.');
+      toast.error('Please describe the problem before booking.');
       return;
     }
     if (bookingType === 'SCHEDULED' && !scheduledFor) {
-      alert('Please select a date and time for your scheduled booking.');
+      toast.error('Please select a date and time for your scheduled booking.');
       return;
     }
     if (!location) {
       fetchLocation();
-      alert('Please allow or select location before booking.');
+      toast.error('Please allow or select location before booking.');
       return;
     }
 
@@ -441,7 +442,7 @@ export default function Home() {
     } catch (err) {
       console.error("Failed to create booking:", err);
       setBookingStatus('IDLE');
-      alert("Failed to create booking");
+      toast.error("Failed to create booking");
     }
   };
 
@@ -590,13 +591,13 @@ export default function Home() {
               <HeroAmbientMotion />
               <SubtleGrid />
 
-              <span className="mb-6 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#FFFDF9]/80 dark:bg-neutral-900/70 backdrop-blur-md px-3.5 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#9AC7B9] shadow-sm">
+              <span className="mb-6 inline-flex items-center rounded-full border border-[#E5DFD3] dark:border-white/[0.14] bg-[#FFFDF9]/80 dark:bg-neutral-900/70 backdrop-blur-md px-3.5 py-1 text-xs font-medium text-[#2F5D50] dark:text-[#D6C7B2] shadow-sm">
                 Cooperative Local Services · Tier 2 &amp; 3 Cities
               </span>
 
               <h1 className="max-w-3xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.25] text-neutral-900 dark:text-neutral-50 animate-calm-in">
                 Trusted local repairs,{' '}
-                <FlipText hoverText="with upfront pricing." className="text-[#2F5D50] dark:text-[#9AC7B9]">
+                <FlipText hoverText="with upfront pricing." className="text-[#2F5D50] dark:text-[#D6C7B2]">
                   without the guesswork.
                 </FlipText>
               </h1>
@@ -788,7 +789,7 @@ export default function Home() {
                     className="text-left group focus:outline-none"
                   >
                     <GlassCard className="p-5 h-full flex flex-col items-center text-center justify-between group-hover:-translate-y-0.5 group-hover:border-neutral-400/50 dark:group-hover:border-neutral-500/50">
-                      <div className="mb-3 rounded-2xl bg-[#2F5D50]/10 dark:bg-[#9AC7B9]/10 p-3 text-[#2F5D50] dark:text-[#9AC7B9] transition-colors group-hover:bg-[#2F5D50] group-hover:text-[#F6F4EF] dark:group-hover:bg-[#3A7262] dark:group-hover:text-white">
+                      <div className="mb-3 rounded-2xl bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/10 p-3 text-[#2F5D50] dark:text-[#D6C7B2] transition-colors group-hover:bg-[#2F5D50] group-hover:text-[#F6F4EF] dark:group-hover:bg-[#B86B4B] dark:group-hover:text-white">
                         {service.icon}
                       </div>
                       <div>

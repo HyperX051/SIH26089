@@ -17,6 +17,7 @@ import {
   GlassTabs,
 } from '@/components/liquid-glass';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 
@@ -156,7 +157,7 @@ export default function WorkerDashboard() {
       const sub = client.subscribe(`/topic/booking/${activeBookingId}`, (message) => {
         const data = JSON.parse(message.body);
         if (data.event === 'STATUS_CHANGED' && data.payload.status === 'CANCELLED') {
-          alert('The customer has cancelled this booking.');
+          toast('The customer has cancelled this booking.');
           resetJobState();
         } else if (data.event === 'STATUS_CHANGED' && data.payload.status === 'PAYMENT_CLAIMED') {
           setJobStatus('PAYMENT_CLAIMED');
@@ -211,7 +212,7 @@ export default function WorkerDashboard() {
       setJobStatus('ACCEPTED');
       setActiveTab('ACTIVE_JOB');
     } catch (err: any) {
-      alert(err.response?.data?.error?.message || 'Job is no longer available.');
+      toast.error(err.response?.data?.error?.message || 'Job is no longer available.');
       if (err.response?.data?.error?.message !== 'You must be online to accept jobs') {
         setAvailableJobs((prev) => prev.filter((j) => j.booking_id !== job.booking_id));
       }
@@ -240,7 +241,7 @@ export default function WorkerDashboard() {
       );
       setOcrData(res.data.data);
     } catch {
-      alert('Failed to process receipt.');
+      toast.error('Failed to process receipt.');
     }
   };
 
@@ -250,7 +251,7 @@ export default function WorkerDashboard() {
       const url = await uploadFile(e.target.files[0]);
       setBeforeImage(url);
     } catch {
-      alert('Upload failed');
+      toast.error('Upload failed');
     }
   };
 
@@ -265,9 +266,9 @@ export default function WorkerDashboard() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const data = res.data.data;
-      alert(`AI Audit Complete:\nVerified: ${data.verified}\nConfidence: ${data.confidence_score}\nNotes: ${data.notes}`);
+      toast.success(`AI Audit Complete: ${data.verified ? 'Verified' : 'Checked'} (${data.confidence_score})`);
     } catch {
-      alert('Upload failed');
+      toast.error('Upload failed');
     }
   };
 
@@ -283,7 +284,7 @@ export default function WorkerDashboard() {
         setActiveJobDetails((prev: any) => ({ ...prev, payment_uri: res.data.data.payment_uri }));
       }
     } catch {
-      alert('Invalid OTP or server error');
+      toast.error('Invalid OTP or server error');
     }
   };
 
@@ -310,9 +311,9 @@ export default function WorkerDashboard() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       setProfile((prev: any) => ({ ...prev, approval_status: 'PENDING', iti_certified: false }));
-      alert('Document submitted successfully for manual Admin review!');
+      toast.success('Document submitted for Admin review!');
     } catch {
-      alert('Failed to submit credential. Please try again.');
+      toast.error('Failed to submit credential. Please try again.');
     } finally {
       setUploadingCredential(false);
       e.target.value = '';
@@ -331,9 +332,9 @@ export default function WorkerDashboard() {
       const photoUrl = res.data.data.url;
       await api.patch('/workers/profile/details', { photoUrl }, { headers: { Authorization: `Bearer ${token}` } });
       setProfile((prev: any) => ({ ...prev, photoUrl }));
-      alert('Profile photo updated!');
+      toast.success('Profile photo updated!');
     } catch {
-      alert('Failed to upload photo');
+      toast.error('Failed to upload photo');
     } finally {
       setUploadingPhoto(false);
     }
@@ -361,7 +362,7 @@ export default function WorkerDashboard() {
         if (permissions.location !== 'granted') {
           const req = await Geolocation.requestPermissions();
           if (req.location !== 'granted') {
-            alert('Location permission denied.');
+            toast.error('Location permission denied.');
             return;
           }
         }
@@ -380,9 +381,9 @@ export default function WorkerDashboard() {
       } catch {}
       await api.patch('/workers/profile/details', { latitude, longitude }, { headers: { Authorization: `Bearer ${token}` } });
       setProfile((prev: any) => ({ ...prev, latitude, longitude, locationAddress: addressLabel }));
-      alert(`Location updated: ${addressLabel}`);
+      toast.success(`Location updated: ${addressLabel}`);
     } catch {
-      alert('Failed to get your location. Please check permissions.');
+      toast.error('Failed to get your location. Please check permissions.');
     }
   };
 
@@ -445,9 +446,9 @@ export default function WorkerDashboard() {
               onClick={async () => {
                 try {
                   await api.post('/safety/sos', { bookingId: activeBookingId, latitude: 0, longitude: 0, telemetry: {} });
-                  alert('SOS Alert Triggered! Authorities notified.');
+                  toast.success('SOS Alert Triggered! Authorities notified.');
                 } catch {
-                  alert('Failed to trigger SOS');
+                  toast.error('Failed to trigger SOS');
                 }
               }}
             >
@@ -792,7 +793,7 @@ export default function WorkerDashboard() {
                             try {
                               await api.post(`/bookings/${activeBookingId}/worker-confirm-payment`, {}, { headers: { Authorization: `Bearer ${token}` } });
                               setJobStatus('COMPLETED');
-                            } catch { alert('Failed to confirm payment'); }
+                            } catch { toast.error('Failed to confirm payment'); }
                           }}
                         >
                           I have received Cash / Direct Payment
@@ -815,7 +816,7 @@ export default function WorkerDashboard() {
                             try {
                               await api.post(`/bookings/${activeBookingId}/worker-confirm-payment`, {}, { headers: { Authorization: `Bearer ${token}` } });
                               setJobStatus('COMPLETED');
-                            } catch { alert('Failed to confirm payment'); }
+                            } catch { toast.error('Failed to confirm payment'); }
                           }}
                         >
                           Confirm Receipt
@@ -1031,9 +1032,9 @@ export default function WorkerDashboard() {
                         { upiId: profile?.upi_id, servicePincode: profile?.servicePincode },
                         { headers: { Authorization: `Bearer ${token}` } }
                       );
-                      alert('Profile details saved successfully!');
+                      toast.success('Profile details saved successfully!');
                     } catch {
-                      alert('Failed to save profile details');
+                      toast.error('Failed to save profile details');
                     }
                   }}
                 >
@@ -1053,12 +1054,12 @@ export default function WorkerDashboard() {
                         const res = await api.post('/auth/parse-qr', fd);
                         if (res.data.data?.upiId) {
                           setProfile((prev: any) => ({ ...prev, upi_id: res.data.data.upiId }));
-                          alert('UPI ID extracted from QR!');
+                          toast.success('UPI ID extracted from QR!');
                         } else {
-                          alert('Could not extract UPI ID.');
+                          toast.error('Could not extract UPI ID.');
                         }
                       } catch {
-                        alert('Failed to parse QR code.');
+                        toast.error('Failed to parse QR code.');
                       }
                     }}
                   />

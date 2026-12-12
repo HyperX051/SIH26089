@@ -12,6 +12,7 @@ import {
   GlassTabs,
 } from '@/components/liquid-glass';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
+import { toast } from '@/components/liquid-glass/glass-toast';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 
@@ -93,7 +94,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
     try {
       await api.post(`/bookings/${booking.id}/rate`, { stars: rating, comment }, { headers: { Authorization: `Bearer ${token}` } });
       onRefresh();
-    } catch { alert("Failed to submit rating."); }
+    } catch { toast.error("Failed to submit rating."); }
     finally { setSubmittingRating(false); }
   };
 
@@ -102,19 +103,19 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
     try {
       await api.post(`/bookings/${booking.id}/customer-paid`, {}, { headers: { Authorization: `Bearer ${token}` } });
       onRefresh();
-    } catch { alert("Failed to update payment status."); }
+    } catch { toast.error("Failed to update payment status."); }
     finally { setPaying(false); }
   };
 
   const handleSos = async () => {
     try {
       await api.post('/safety/sos', { bookingId: booking.id, latitude: 0, longitude: 0, telemetry: {} });
-      alert("SOS Alert triggered! Authorities have been notified.");
-    } catch { alert("Failed to trigger SOS."); }
+      toast.success("SOS Alert triggered! Authorities have been notified.");
+    } catch { toast.error("Failed to trigger SOS."); }
   };
 
   const handleCancel = async () => {
-    if (!cancelReason.trim()) return alert("Please provide a reason");
+    if (!cancelReason.trim()) return toast.error("Please provide a reason");
     setCancelling(true);
     try {
       await api.post(`/bookings/${booking.id}/cancel`, {
@@ -123,7 +124,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
       }, { headers: { Authorization: `Bearer ${token}` } });
       onRefresh();
       setShowCancelConfirm(false);
-    } catch { alert("Failed to cancel booking."); }
+    } catch { toast.error("Failed to cancel booking."); }
     finally { setCancelling(false); }
   };
 
@@ -581,8 +582,8 @@ export default function CustomerDashboard() {
                     try {
                       const res = await api.put('/users/profile', { name: profileName, phone: profilePhone }, { headers: { Authorization: `Bearer ${token}` } });
                       useAuthStore.getState().setAuth(token!, res.data.user);
-                      alert("Profile updated.");
-                    } catch { alert("Failed to update profile."); }
+                      toast.success("Profile updated.");
+                    } catch { toast.error("Failed to update profile."); }
                   }}
                 >
                   Save Changes

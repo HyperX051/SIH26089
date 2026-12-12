@@ -89,7 +89,7 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
         <GlassCard className="w-[290px] sm:w-[320px] p-4 shadow-xl border border-white/75 dark:border-white/[0.16] bg-[#FFFDF9]/92 dark:bg-neutral-900/92 backdrop-blur-2xl animate-liquid-pour">
           <div className="flex items-start justify-between gap-2 mb-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#2F5D50] dark:text-[#9AC7B9]" />
+              <Sparkles className="w-4 h-4 text-[#2F5D50] dark:text-[#D6C7B2]" />
               <span className="text-xs font-semibold text-[#1E2421] dark:text-[#F6F4EF]">
                 FixNow AI Assistant
               </span>
@@ -105,22 +105,22 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
           </div>
           <ul className="space-y-1.5 text-[11px] text-neutral-600 dark:text-neutral-300">
             <li className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#D6C7B2] shrink-0" />
               Matches your issue to the right local trade
             </li>
             <li className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#D6C7B2] shrink-0" />
               Scans hardware bills via OCR with ₹0 markup
             </li>
             <li className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#9AC7B9] shrink-0" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#2F5D50] dark:text-[#D6C7B2] shrink-0" />
               Verifies before/after repair photos
             </li>
           </ul>
           <button
             type="button"
             onClick={toggleAi}
-            className="mt-3 w-full rounded-full bg-[#2F5D50]/12 dark:bg-[#9AC7B9]/15 py-1.5 text-[11px] font-semibold text-[#2F5D50] dark:text-[#9AC7B9] hover:bg-[#2F5D50]/20 transition-colors"
+            className="mt-3 w-full rounded-full bg-[#2F5D50]/12 dark:bg-[#D6C7B2]/15 py-1.5 text-[11px] font-semibold text-[#2F5D50] dark:text-[#D6C7B2] hover:bg-[#2F5D50]/20 transition-colors"
           >
             Try FixNow AI &rarr;
           </button>
@@ -134,7 +134,7 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
             <div className="flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2F5D50] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2F5D50] dark:bg-[#9AC7B9]" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2F5D50] dark:bg-[#D6C7B2]" />
               </span>
               <span className="text-xs font-semibold tracking-tight text-[#1E2421] dark:text-[#F6F4EF]">
                 FixNow AI · Active
@@ -150,11 +150,11 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
             </button>
           </div>
 
-          <div className="mb-3 flex items-center justify-center gap-1 h-7 rounded-2xl bg-[#2F5D50]/8 dark:bg-[#9AC7B9]/10 px-3">
+          <div className="mb-3 flex items-center justify-center gap-1 h-7 rounded-2xl bg-[#2F5D50]/8 dark:bg-[#D6C7B2]/10 px-3">
             {[0, 1, 2, 3, 4, 5, 6].map((bar) => (
               <span
                 key={bar}
-                className="w-1 rounded-full bg-[#2F5D50] dark:bg-[#9AC7B9] animate-pulse"
+                className="w-1 rounded-full bg-[#2F5D50] dark:bg-[#D6C7B2] animate-pulse"
                 style={{
                   height: `${10 + ((bar * 7) % 14)}px`,
                   animationDelay: `${bar * 110}ms`,
@@ -162,7 +162,7 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
                 }}
               />
             ))}
-            <span className="ml-2 text-[11px] font-medium text-[#2F5D50] dark:text-[#9AC7B9]">
+            <span className="ml-2 text-[11px] font-medium text-[#2F5D50] dark:text-[#D6C7B2]">
               {aiReply || "Describe what needs fixing"}
             </span>
           </div>
@@ -209,8 +209,8 @@ export default function AiTriggerOrb({ onSelectService }: AiTriggerOrbProps) {
           "group relative flex h-13 w-13 items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1.32,0.36,1)]",
           "backdrop-blur-2xl backdrop-saturate-[185%] hover:scale-105 active:scale-95",
           active
-            ? "bg-[#2F5D50] text-[#F6F4EF] border-white/40 shadow-[0_10px_28px_rgba(47,93,80,0.45)]"
-            : "bg-[#FFFDF9]/80 dark:bg-neutral-900/80 text-[#2F5D50] dark:text-[#9AC7B9] border-white/80 dark:border-white/[0.18] shadow-[0_8px_24px_rgba(30,36,33,0.14),inset_0_1.5px_1px_rgba(255,255,255,0.9)]"
+            ? "bg-[#2F5D50] dark:bg-[#B86B4B] text-[#F6F4EF] border-white/40 shadow-[0_10px_28px_rgba(47,93,80,0.45)]"
+            : "bg-[#FFFDF9]/80 dark:bg-neutral-900/80 text-[#2F5D50] dark:text-[#D6C7B2] border-white/80 dark:border-white/[0.18] shadow-[0_8px_24px_rgba(30,36,33,0.14),inset_0_1.5px_1px_rgba(255,255,255,0.9)]"
         )}
       >
         {rippling && (

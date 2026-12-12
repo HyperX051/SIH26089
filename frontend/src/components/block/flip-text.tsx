@@ -31,8 +31,8 @@ export default function FlipText({
         <span
           className={cn(
             "col-start-1 row-start-1 inline-block leading-[1.25] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "group-hover:-translate-y-[110%] group-hover:opacity-0",
-            tapped && "-translate-y-[110%] opacity-0"
+            "group-hover:-translate-y-[120%] group-hover:opacity-0 group-hover:invisible",
+            tapped && "-translate-y-[120%] opacity-0 invisible"
           )}
         >
           {children}
@@ -40,9 +40,9 @@ export default function FlipText({
         <span
           aria-hidden="true"
           className={cn(
-            "col-start-1 row-start-1 inline-block leading-[1.25] translate-y-[110%] opacity-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "group-hover:translate-y-0 group-hover:opacity-100",
-            tapped && "translate-y-0 opacity-100"
+            "col-start-1 row-start-1 inline-block leading-[1.25] translate-y-[120%] opacity-0 invisible transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            "group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible",
+            tapped && "translate-y-0 opacity-100 visible"
           )}
         >
           {hoverText}
