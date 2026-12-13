@@ -59,14 +59,25 @@ public class AuthService {
     // In-memory OTP store: sessionId -> [otpHash, phone, expiryEpochSecond]
     private final ConcurrentHashMap<String, String[]> otpStore = new ConcurrentHashMap<>();
 
+    private String normalizePhone(String raw) {
+        if (raw == null) return "";
+        String cleaned = raw.replaceAll("[\\s()-]", "").trim();
+        if (cleaned.matches("^\\d{10}$")) {
+            return "+91" + cleaned;
+        }
+        return cleaned;
+    }
+
     @Transactional
     public Map<String, Object> register(RegisterRequest req) {
-        if (userRepository.findByPhone(req.getPhone()).isPresent()) {
+        String normalizedPhone = normalizePhone(req.getPhone());
+        if (userRepository.findByPhone(normalizedPhone).isPresent()
+                || userRepository.findByPhone(req.getPhone()).isPresent()) {
             throw ApiException.badRequest("Phone number is already registered.");
         }
 
         User newUser = User.builder()
-                .phone(req.getPhone())
+                .phone(normalizedPhone)
                 .name(req.getName())
                 .password(passwordEncoder.encode(req.getPassword()))
                 .role(req.getRole())
@@ -95,7 +106,9 @@ public class AuthService {
     }
 
     public Map<String, Object> login(LoginRequest req) {
-        User user = userRepository.findByPhone(req.getPhone())
+        String normalizedPhone = normalizePhone(req.getPhone());
+        User user = userRepository.findByPhone(normalizedPhone)
+                .or(() -> userRepository.findByPhone(req.getPhone() != null ? req.getPhone().trim() : ""))
                 .orElseThrow(() -> ApiException.unauthorized("Invalid phone or password"));
 
         if (user.getPassword() == null || !passwordEncoder.matches(req.getPassword(), user.getPassword())) {

@@ -1,4 +1,4 @@
-package com.sih.gig.customer;
+package com.sih.gig.worker;
 
 import com.getcapacitor.BridgeActivity;
 

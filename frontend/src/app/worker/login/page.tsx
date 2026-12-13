@@ -36,18 +36,25 @@ export default function WorkerLogin() {
   const router = useRouter();
   const setAuth = useAuthStore((state) => state.setAuth);
 
+  const normalizePhone = (raw: string) => {
+    const cleaned = raw.replace(/[\s()-]/g, '').trim();
+    if (/^\d{10}$/.test(cleaned)) return `+91${cleaned}`;
+    return cleaned;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
+    const normalizedPhone = normalizePhone(phone);
 
     try {
       if (mode === 'REGISTER') {
-        const res = await api.post('/auth/register', { name, phone, password, role: 'WORKER', upiId });
+        const res = await api.post('/auth/register', { name, phone: normalizedPhone, password, role: 'WORKER', upiId });
         setAuth(res.data.data.token, res.data.data.user);
         router.push('/worker');
       } else {
-        const res = await api.post('/auth/login', { phone, password });
+        const res = await api.post('/auth/login', { phone: normalizedPhone, password });
         setAuth(res.data.data.token, res.data.data.user);
         router.push('/worker');
       }
