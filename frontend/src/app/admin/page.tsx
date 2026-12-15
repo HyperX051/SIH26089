@@ -646,7 +646,7 @@ export default function AdminApp() {
                       setModalPage(1);
                     }}
                     placeholder="Search records..."
-                    className="w-full rounded-full border border-[#E5DFD3] dark:border-white/[0.12] bg-white/80 dark:bg-neutral-800/80 pl-9 pr-4 py-1.5 text-xs focus:outline-none focus:border-[#2F5D50]"
+                    className="w-full rounded-full border border-[#E5DFD3] dark:border-white/[0.12] bg-white/80 dark:bg-neutral-800/80 pl-9 pr-4 py-1.5 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50 dark:focus-visible:ring-[#D6C7B2]/50 focus:border-[#2F5D50]"
                   />
                 </div>
 
@@ -907,7 +907,7 @@ export default function AdminApp() {
                           </label>
                           <select
                             id="tierSelect"
-                            className="w-full bg-white/80 dark:bg-neutral-800/80 border border-[#E5DFD3] dark:border-white/[0.12] px-4 py-3 text-sm font-medium rounded-2xl outline-none"
+                            className="w-full bg-white/80 dark:bg-neutral-800/80 border border-[#E5DFD3] dark:border-white/[0.12] px-4 py-3 text-sm font-medium rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50 dark:focus-visible:ring-[#D6C7B2]/50"
                             defaultValue="SKILLED"
                           >
                             <option value="BASIC">BASIC</option>

@@ -2,6 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -57,33 +59,33 @@
   }
 
   .dark {
-    --background: 0 0% 7%; /* Deep charcoal #111111 */
-    --foreground: 0 0% 95%; /* Off-white text */
+    --background: 60 3% 7%; /* Warm Obsidian #121211 */
+    --foreground: 43 29% 95%; /* Warm Alabaster #F6F4EF */
 
-    --card: 0 0% 10%; /* Slightly lighter charcoal #1a1a1a */
-    --card-foreground: 0 0% 95%;
+    --card: 40 4% 11%; /* Warm Charcoal #1C1C1A */
+    --card-foreground: 43 29% 95%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 40 4% 11%;
+    --popover-foreground: 43 29% 95%;
 
-    --primary: 158 64% 52%; /* CivicVoice Teal */
-    --primary-foreground: 0 0% 10%; /* Dark text on primary */
+    --primary: 34 30% 77%; /* Warm Sand #D6C7B2 */
+    --primary-foreground: 60 3% 7%;
 
-    --secondary: 0 0% 15%; /* Darker secondary */
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 40 5% 15%;
+    --secondary-foreground: 43 29% 95%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 40 5% 15%;
+    --muted-foreground: 38 12% 65%;
 
-    --accent: 158 64% 52%;
-    --accent-foreground: 0 0% 10%;
+    --accent: 18 49% 59%; /* Soft Clay #C98263 */
+    --accent-foreground: 60 3% 7%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 95%;
+    --destructive: 0 62.8% 42%;
+    --destructive-foreground: 43 29% 95%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 158 64% 52%;
+    --border: 40 6% 18%;
+    --input: 40 6% 18%;
+    --ring: 34 30% 77%;
   }
 }
 
@@ -91,8 +93,54 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+    caret-color: hsl(var(--primary));
+  }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  a, button {
+    text-underline-offset: 3px;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.22);
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Subtle palette-matched scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--foreground) / 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground) / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-calm-in,
+  .animate-liquid-pour,
+  .animate-liquid-item {
+    animation: none !important;
   }
 }
 

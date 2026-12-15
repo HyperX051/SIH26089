@@ -1037,13 +1037,13 @@ export default function Home() {
                   setAiAssessment(null);
                   setShowAllServices(false);
                 }}
-                className="bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900 px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+                className="bg-[#2F5D50] hover:bg-[#264c41] text-white dark:bg-[#D6C7B2] dark:text-[#121211] dark:hover:bg-[#e3d7c5] px-6 py-3 rounded-full font-semibold text-xs tracking-wide transition-colors shadow-sm"
               >
                 Book Another
               </button>
               <Link
                 href="/customer"
-                className="border border-border bg-card hover:bg-muted text-foreground px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-sm"
+                className="border border-border bg-card hover:bg-muted text-foreground px-6 py-3 rounded-full font-semibold text-xs tracking-wide transition-colors shadow-sm"
               >
                 Go to Dashboard
               </Link>
@@ -1140,7 +1140,7 @@ export default function Home() {
 
             <textarea
               placeholder="Optional feedback..."
-              className="w-full bg-background border border-border rounded-xl p-4 text-foreground text-sm focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-100 resize-none h-24 mb-6 transition-colors"
+              className="w-full bg-background border border-border rounded-2xl p-4 text-foreground text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50 dark:focus-visible:ring-[#D6C7B2]/50 focus:border-[#2F5D50] dark:focus:border-[#D6C7B2] resize-none h-24 mb-6 transition-colors"
             />
 
             <button
@@ -1154,7 +1154,7 @@ export default function Home() {
                 setAiAssessment(null);
                 setShowAllServices(false);
               }}
-              className="w-full bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 py-4 rounded-xl font-bold text-sm uppercase tracking-wider transition-colors shadow-sm"
+              className="w-full bg-[#2F5D50] hover:bg-[#264c41] text-white dark:bg-[#D6C7B2] dark:text-[#121211] dark:hover:bg-[#e3d7c5] py-3.5 rounded-full font-semibold text-sm tracking-wide transition-colors shadow-sm"
             >
               Submit &amp; Close
             </button>

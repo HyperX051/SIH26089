@@ -295,7 +295,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
                 placeholder="Why are you cancelling?"
-                className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl p-3 text-sm mb-4 min-h-[100px] focus:outline-none"
+                className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl p-3 text-sm mb-4 min-h-[100px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50 dark:focus-visible:ring-[#D6C7B2]/50"
               />
               <div className="flex gap-3 w-full">
                 <GlassButton onClick={() => setShowCancelConfirm(false)} className="flex-1">Keep it</GlassButton>
@@ -325,7 +325,7 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                         value={comment}
                         onChange={(e) => setComment(e.target.value)}
                         placeholder="Tell us more about your experience (optional)"
-                        className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl p-3 text-sm min-h-[80px] focus:outline-none"
+                        className="w-full bg-black/[0.03] dark:bg-white/[0.05] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl p-3 text-sm min-h-[80px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50 dark:focus-visible:ring-[#D6C7B2]/50"
                       />
                       <GlassButton onClick={handleSubmitRating} disabled={submittingRating} material="tinted" className="w-full bg-[#2F5D50] text-white">
                         {submittingRating ? 'Submitting…' : `Submit ${rating}-Star Rating`}
