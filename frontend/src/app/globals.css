@@ -139,10 +139,72 @@
   }
   .animate-calm-in,
   .animate-liquid-pour,
-  .animate-liquid-item {
+  .animate-liquid-item,
+  .fn-radar-ring,
+  .fn-node-bob-1,
+  .fn-node-bob-2,
+  .fn-node-bob-3,
+  .fn-wave-bar,
+  .fn-spin-cw,
+  .fn-spin-ccw,
+  .fn-arc-dash,
+  .fn-shimmer::after,
+  .fn-relay-pulse {
     animation: none !important;
   }
 }
+
+/* FixNow Loading Animations */
+@keyframes fnRadarPing {
+  0% { transform: scale(0.35); opacity: 0.78; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+@keyframes fnNodeBob {
+  0%, 100% { transform: translateY(0); opacity: 0.78; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes fnWaveBar {
+  0%, 100% { transform: scaleY(0.28); opacity: 0.45; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes fnSpinCw { to { transform: rotate(360deg); } }
+@keyframes fnSpinCcw { to { transform: rotate(-360deg); } }
+@keyframes fnArcDash {
+  0% { stroke-dashoffset: 125; }
+  50% { stroke-dashoffset: 35; }
+  100% { stroke-dashoffset: 125; }
+}
+@keyframes fnShimmerSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes fnRelayPulse {
+  0%, 100% { transform: scale(1.05); }
+  50% { transform: scale(1.28); }
+}
+
+.fn-radar-1 { animation: fnRadarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.fn-radar-2 { animation: fnRadarPing 2.4s cubic-bezier(0, 0, 0.2, 1) 0.8s infinite; }
+.fn-radar-3 { animation: fnRadarPing 2.4s cubic-bezier(0, 0, 0.2, 1) 1.6s infinite; }
+.fn-node-bob-1 { animation: fnNodeBob 1.9s ease-in-out infinite; }
+.fn-node-bob-2 { animation: fnNodeBob 1.9s ease-in-out 0.4s infinite; }
+.fn-node-bob-3 { animation: fnNodeBob 1.9s ease-in-out 0.8s infinite; }
+.fn-wave-bar { animation: fnWaveBar 1.1s cubic-bezier(0.37, 0, 0.63, 1) infinite; transform-origin: center; }
+.fn-spin-cw { animation: fnSpinCw 1.6s linear infinite; transform-origin: 40px 40px; }
+.fn-spin-ccw { animation: fnSpinCcw 2.4s linear infinite; transform-origin: 40px 40px; }
+.fn-arc-dash { animation: fnArcDash 1.6s ease-in-out infinite; }
+.fn-shimmer { position: relative; overflow: hidden; }
+.fn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.34) 50%, transparent 100%);
+  animation: fnShimmerSweep 1.5s ease-in-out infinite;
+}
+.dark .fn-shimmer::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.12) 50%, transparent 100%);
+}
+.fn-relay-pulse { animation: fnRelayPulse 1.6s ease-in-out infinite; }
 
 /* Leaflet SOS Pulsing Marker */
 .pulsing-sos-marker {

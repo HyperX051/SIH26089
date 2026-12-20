@@ -4,6 +4,10 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  OutreachRadarLoader,
+  StepRelayLoader,
+} from '@/components/block/loading-animations';
+import {
   ThermometerSnowflake,
   SprayCan,
   Wrench,
@@ -1010,12 +1014,20 @@ export default function Home() {
 
         {/* Status: SEARCHING */}
         {bookingStatus === 'SEARCHING' && (
-          <div className="max-w-xl mx-auto border border-border p-12 text-center bg-card rounded-3xl animate-in zoom-in-95 shadow-xl">
-            <CheckCircle className="w-16 h-16 text-neutral-800 dark:text-neutral-100 mx-auto mb-6" />
-            <h2 className="text-3xl font-extrabold text-foreground mb-3">Booking Raised!</h2>
-            <p className="text-muted-foreground text-sm mb-8">
-              We have broadcasted your request. We will notify you as soon as a professional is assigned.
+          <div className="max-w-xl mx-auto border border-border p-10 sm:p-12 text-center bg-card rounded-3xl animate-in zoom-in-95 shadow-xl">
+            <OutreachRadarLoader
+              label="Broadcasting request to nearby verified pros…"
+              className="mb-5"
+            />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-2">Booking Raised!</h2>
+            <p className="text-muted-foreground text-sm mb-6">
+              We will notify you as soon as a professional accepts your job.
             </p>
+            <StepRelayLoader
+              steps={['Request', 'Match Pro', 'Booked']}
+              activeStep={1}
+              className="mb-7"
+            />
             <div className="bg-background rounded-xl p-4 border border-border text-left mb-8">
               <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-1">Details</p>
               <p className="text-foreground text-sm font-medium">{problemDescription}</p>
@@ -1055,8 +1067,13 @@ export default function Home() {
         {bookingStatus === 'ACCEPTED' && (
           <div className="max-w-xl mx-auto space-y-6 animate-in slide-in-from-bottom-8">
             <div className="border border-border rounded-3xl bg-card p-10 text-center relative overflow-hidden">
-              <CheckCircle className="w-12 h-12 text-neutral-800 dark:text-neutral-100 mx-auto mb-4" />
-              <h2 className="text-2xl font-extrabold text-foreground mb-2">Worker Assigned</h2>
+              <CheckCircle className="w-12 h-12 text-[#2F5D50] dark:text-[#D6C7B2] mx-auto mb-4" />
+              <h2 className="text-2xl font-extrabold text-foreground mb-4">Worker Assigned</h2>
+              <StepRelayLoader
+                steps={['Request', 'Match Pro', 'Booked']}
+                activeStep={2}
+                className="mb-6"
+              />
               <p className="text-muted-foreground text-sm mb-8">
                 {bookingType === 'INSTANT'
                   ? "A professional has claimed your job and is en route."

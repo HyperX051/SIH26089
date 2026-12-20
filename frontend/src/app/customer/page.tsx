@@ -16,6 +16,11 @@ import { toast } from '@/components/liquid-glass/glass-toast';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 import DashboardThemeToggle from '@/components/block/dashboard-theme-toggle';
+import {
+  OrbitalArcsLoader,
+  ShimmerCardLoader,
+  StepRelayLoader,
+} from '@/components/block/loading-animations';
 
 // ─── Calm Neutral Status Config ────────────────────────────────────────────
 const STATUS_CONFIG: Record<string, { label: string; dot: string }> = {
@@ -193,11 +198,12 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] flex items-center justify-center shrink-0 animate-pulse">
-                  <svg className="w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <OrbitalArcsLoader size={40} />
+                  <p className="text-sm text-neutral-500 font-medium">Searching for a verified worker nearby…</p>
                 </div>
-                <p className="text-sm text-neutral-500 font-medium">Searching for a verified worker nearby…</p>
+                <StepRelayLoader steps={['Request', 'Match Pro', 'Assigned']} activeStep={0} />
               </div>
             )}
           </div>
@@ -472,17 +478,7 @@ export default function CustomerDashboard() {
               </div>
 
               {loading ? (
-                <div className="space-y-3">
-                  {[1, 2, 3].map((i) => (
-                    <GlassCard key={i} className="p-5 animate-pulse flex gap-4">
-                      <div className="w-11 h-11 rounded-2xl bg-black/[0.06] dark:bg-white/[0.08] shrink-0" />
-                      <div className="flex-1 space-y-2 pt-1">
-                        <div className="h-4 bg-black/[0.06] dark:bg-white/[0.08] rounded w-1/3" />
-                        <div className="h-3 bg-black/[0.04] dark:bg-white/[0.05] rounded w-1/2" />
-                      </div>
-                    </GlassCard>
-                  ))}
-                </div>
+                <ShimmerCardLoader rows={3} />
               ) : pastBookings.length === 0 ? (
                 <GlassCard className="text-center py-16 px-6">
                   <p className="text-neutral-500 font-medium text-sm mb-5">No bookings yet</p>

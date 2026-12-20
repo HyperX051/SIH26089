@@ -14,6 +14,10 @@ import { toast } from '@/components/liquid-glass/glass-toast';
 import FixNowLogo from '@/components/block/fixnow-logo';
 import FlipText from '@/components/block/flip-text';
 import DashboardThemeToggle from '@/components/block/dashboard-theme-toggle';
+import {
+  OrbitalArcsLoader,
+  ShimmerCardLoader,
+} from '@/components/block/loading-animations';
 
 const MapPicker = dynamic(() => import('@/components/MapPicker'), { ssr: false });
 
@@ -502,13 +506,7 @@ export default function AdminApp() {
               <GlassCard className="p-6 hover:-translate-y-0.5 transition-transform">
                 <h2 className="font-semibold text-lg mb-5">Federation Ledger</h2>
                 {loadingLedger ? (
-                  <div className="space-y-3">
-                    <div className="h-16 bg-black/[0.05] dark:bg-white/[0.06] rounded-2xl animate-pulse" />
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="h-20 bg-black/[0.05] dark:bg-white/[0.06] rounded-2xl animate-pulse" />
-                      <div className="h-20 bg-black/[0.05] dark:bg-white/[0.06] rounded-2xl animate-pulse" />
-                    </div>
-                  </div>
+                  <ShimmerCardLoader rows={1} />
                 ) : ledger ? (
                   <div className="space-y-3">
                     <div className="rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] p-4">
@@ -679,8 +677,8 @@ export default function AdminApp() {
 
             <div className="flex-1 overflow-y-auto p-6">
               {modalLoading ? (
-                <div className="flex justify-center items-center h-40 text-xs font-medium text-neutral-500 animate-pulse">
-                  Loading data...
+                <div className="flex justify-center items-center h-44">
+                  <OrbitalArcsLoader size={44} label="Loading records…" />
                 </div>
               ) : filteredModalData.length === 0 ? (
                 <div className="flex justify-center items-center h-40 text-xs font-medium text-neutral-500">

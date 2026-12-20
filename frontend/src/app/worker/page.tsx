@@ -18,6 +18,7 @@ import {
 } from '@/components/liquid-glass';
 import { GlassInput } from '@/components/liquid-glass/glass-input';
 import { toast } from '@/components/liquid-glass/glass-toast';
+import { KineticWaveLoader } from '@/components/block/loading-animations';
 import FlipText from '@/components/block/flip-text';
 import FixNowLogo from '@/components/block/fixnow-logo';
 import DashboardThemeToggle from '@/components/block/dashboard-theme-toggle';
@@ -748,7 +749,7 @@ export default function WorkerDashboard() {
                               </div>
                             </div>
                           ) : (
-                            <p className="text-xs text-neutral-500 animate-pulse">Running OCR...</p>
+                            <KineticWaveLoader compact label="Running OCR & price check…" className="py-3" />
                           )}
                         </div>
                       </div>
