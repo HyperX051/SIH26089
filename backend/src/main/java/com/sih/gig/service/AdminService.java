@@ -22,17 +22,35 @@ public class AdminService {
     private final BookingRepository bookingRepository;
     private final WorkerRepository workerRepository;
     private final com.sih.gig.repository.SosAlertRepository sosAlertRepository;
+    private final com.sih.gig.repository.DisputeRepository disputeRepository;
 
     private static final String DEFAULT_SOCIETY = "soc_chennai_01";
+
+    private java.time.OffsetDateTime resolveRangeCutoff(String range) {
+        if (range == null) return null;
+        return switch (range.toLowerCase()) {
+            case "today", "1d" -> java.time.OffsetDateTime.now().minusDays(1);
+            case "7d" -> java.time.OffsetDateTime.now().minusDays(7);
+            case "30d" -> java.time.OffsetDateTime.now().minusDays(30);
+            default -> null;
+        };
+    }
 
     /**
      * GET /api/v1/admin/cooperative/dividend-ledger
      * Executed in SERIALIZABLE isolation to protect ledger integrity.
      */
     @Transactional(isolation = Isolation.SERIALIZABLE, readOnly = true)
-    public Map<String, Object> getDividendLedger() {
-        // Calculate dynamically
-        BigDecimal grossTurnover = bookingRepository.sumCompletedBookingTurnover();
+    public Map<String, Object> getDividendLedger(String range) {
+        java.time.OffsetDateTime cutoff = resolveRangeCutoff(range);
+        BigDecimal grossTurnover = cutoff == null
+                ? bookingRepository.sumCompletedBookingTurnover()
+                : bookingRepository.findAll().stream()
+                    .filter(b -> "COMPLETED".equals(b.getStatus()) && b.getCreatedAt() != null && b.getCreatedAt().isAfter(cutoff))
+                    .map(b -> (b.getBaseWage() != null ? b.getBaseWage() : BigDecimal.ZERO)
+                            .add(b.getMaterialCost() != null ? b.getMaterialCost() : BigDecimal.ZERO))
+                    .reduce(BigDecimal.ZERO, BigDecimal::add);
+
         BigDecimal commissionRate = BigDecimal.valueOf(0.05); // 5% commission
         BigDecimal commissionReserve = grossTurnover.multiply(commissionRate);
         BigDecimal dividendPoolBalance = commissionReserve.multiply(BigDecimal.valueOf(0.80)); // 80% goes to dividend pool
@@ -55,11 +73,14 @@ public class AdminService {
      * GET /api/v1/admin/stats
      */
     @Transactional(readOnly = true)
-    public Map<String, Object> getGlobalStats() {
+    public Map<String, Object> getGlobalStats(String range) {
+        java.time.OffsetDateTime cutoff = resolveRangeCutoff(range);
         long activeWorkers = workerRepository.countByIsAvailableTrue();
-        long totalBookings = bookingRepository.count();
-        
-        java.util.List<com.sih.gig.entity.Booking> allBookings = bookingRepository.findAll();
+
+        java.util.List<com.sih.gig.entity.Booking> allBookings = bookingRepository.findAll().stream()
+                .filter(b -> cutoff == null || (b.getCreatedAt() != null && b.getCreatedAt().isAfter(cutoff)))
+                .toList();
+        long totalBookings = allBookings.size();
         double totalSeconds = 0;
         int count = 0;
         
@@ -167,6 +188,7 @@ public class AdminService {
                         "tier", w.getTier(),
                         "rating", w.getRating(),
                         "total_jobs", w.getTotalJobs(),
+                        "suspended", Boolean.TRUE.equals(w.getSuspended()),
                         "latitude", w.getLatitude() != null ? w.getLatitude() : 0.0,
                         "longitude", w.getLongitude() != null ? w.getLongitude() : 0.0
                 ))
@@ -242,5 +264,46 @@ public class AdminService {
                     );
                 })
                 .toList();
+    }
+
+    /** GET /api/v1/admin/disputes */
+    @Transactional(readOnly = true)
+    public java.util.List<Map<String, Object>> getDisputes() {
+        return disputeRepository.findAllByOrderByCreatedAtDesc().stream()
+                .map(d -> Map.<String, Object>of(
+                        "id", d.getId().toString(),
+                        "booking_id", d.getBookingId().toString(),
+                        "reporter_id", d.getReporterId().toString(),
+                        "reporter_role", d.getReporterRole(),
+                        "reason", d.getReason(),
+                        "description", d.getDescription() != null ? d.getDescription() : "",
+                        "status", d.getStatus(),
+                        "created_at", d.getCreatedAt() != null ? d.getCreatedAt().toString() : ""
+                ))
+                .toList();
+    }
+
+    /** POST /api/v1/admin/disputes/{id}/resolve */
+    @Transactional
+    public Map<String, Object> resolveDispute(java.util.UUID disputeId) {
+        com.sih.gig.entity.Dispute dispute = disputeRepository.findById(disputeId)
+                .orElseThrow(() -> ApiException.notFound("Dispute not found"));
+        dispute.setStatus("RESOLVED");
+        dispute.setResolvedAt(java.time.OffsetDateTime.now());
+        disputeRepository.save(dispute);
+        return Map.of("message", "Dispute resolved", "id", dispute.getId().toString(), "status", "RESOLVED");
+    }
+
+    /** PATCH /api/v1/admin/workers/{id}/status */
+    @Transactional
+    public Map<String, Object> updateWorkerStatus(java.util.UUID workerId, boolean suspended) {
+        Worker worker = workerRepository.findById(workerId)
+                .orElseThrow(() -> ApiException.notFound("Worker not found"));
+        worker.setSuspended(suspended);
+        if (suspended) {
+            worker.setIsAvailable(false);
+        }
+        workerRepository.save(worker);
+        return Map.of("id", worker.getId().toString(), "suspended", suspended);
     }
 }

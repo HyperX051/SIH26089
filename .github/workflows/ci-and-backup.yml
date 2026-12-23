@@ -1,0 +1,55 @@
+name: CI & Nightly PostgreSQL Backup
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # Daily 02:00 UTC automated DB backup
+
+jobs:
+  frontend-check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run build
+
+  backend-test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+      - run: mvn test
+
+  nightly-db-backup:
+    if: github.event_name == 'schedule' && secrets.DATABASE_PG_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump PostgreSQL Backup
+        run: |
+          pg_dump "${{ secrets.DATABASE_PG_URL }}" --no-owner --no-acl -Fc -f fixnow-backup-$(date +%F).dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pg-backup
+          path: fixnow-backup-*.dump
+          retention-days: 14

@@ -15,14 +15,14 @@ public class AdminController {
 
     /** GET /api/v1/admin/cooperative/dividend-ledger */
     @GetMapping("/cooperative/dividend-ledger")
-    public ResponseEntity<ApiResponse<?>> getDividendLedger() {
-        return ResponseEntity.ok(ApiResponse.ok(adminService.getDividendLedger()));
+    public ResponseEntity<ApiResponse<?>> getDividendLedger(@RequestParam(required = false) String range) {
+        return ResponseEntity.ok(ApiResponse.ok(adminService.getDividendLedger(range)));
     }
 
     /** GET /api/v1/admin/stats */
     @GetMapping("/stats")
-    public ResponseEntity<ApiResponse<?>> getGlobalStats() {
-        return ResponseEntity.ok(ApiResponse.ok(adminService.getGlobalStats()));
+    public ResponseEntity<ApiResponse<?>> getGlobalStats(@RequestParam(required = false) String range) {
+        return ResponseEntity.ok(ApiResponse.ok(adminService.getGlobalStats(range)));
     }
 
     /** GET /api/v1/admin/stats/distribution */
@@ -85,5 +85,26 @@ public class AdminController {
     @GetMapping("/cooperative/ledger-breakdown")
     public ResponseEntity<ApiResponse<?>> getLedgerBreakdown() {
         return ResponseEntity.ok(ApiResponse.ok(adminService.getLedgerBreakdown()));
+    }
+
+    /** GET /api/v1/admin/disputes */
+    @GetMapping("/disputes")
+    public ResponseEntity<ApiResponse<?>> getDisputes() {
+        return ResponseEntity.ok(ApiResponse.ok(adminService.getDisputes()));
+    }
+
+    /** POST /api/v1/admin/disputes/{id}/resolve */
+    @PostMapping("/disputes/{id}/resolve")
+    public ResponseEntity<ApiResponse<?>> resolveDispute(@PathVariable java.util.UUID id) {
+        return ResponseEntity.ok(ApiResponse.ok(adminService.resolveDispute(id)));
+    }
+
+    /** PATCH /api/v1/admin/workers/{id}/status */
+    @PatchMapping("/workers/{id}/status")
+    public ResponseEntity<ApiResponse<?>> updateWorkerStatus(
+            @PathVariable java.util.UUID id,
+            @RequestBody Map<String, Boolean> body) {
+        boolean suspended = Boolean.TRUE.equals(body.get("suspended"));
+        return ResponseEntity.ok(ApiResponse.ok(adminService.updateWorkerStatus(id, suspended)));
     }
 }

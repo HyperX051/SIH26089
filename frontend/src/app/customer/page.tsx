@@ -2,8 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { api } from '@/lib/api';
 import { useAuthStore } from '@/store/useAuthStore';
+import { useStomp } from '@/hooks/useStomp';
+
+const MapPicker = dynamic(() => import('@/components/MapPicker'), { ssr: false });
 import Link from 'next/link';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import {
@@ -87,6 +91,63 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
   const [cancelling, setCancelling] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
+  const [callingMasked, setCallingMasked] = useState(false);
+  const [showDispute, setShowDispute] = useState(false);
+  const [disputeReason, setDisputeReason] = useState("Billing / Receipt Mismatch");
+  const [disputeDesc, setDisputeDesc] = useState("");
+  const [submittingDispute, setSubmittingDispute] = useState(false);
+  const [workerCoords, setWorkerCoords] = useState<{ lat: number; lng: number } | null>(
+    booking.worker_latitude && booking.worker_longitude
+      ? { lat: Number(booking.worker_latitude), lng: Number(booking.worker_longitude) }
+      : null
+  );
+
+  const { client, connected } = useStomp();
+  useEffect(() => {
+    if (!client || !connected || !booking?.id || !['ACCEPTED', 'ARRIVED', 'IN_PROGRESS'].includes(booking.status)) return;
+    const sub = client.subscribe(`/topic/booking/${booking.id}`, (message) => {
+      try {
+        const msg = JSON.parse(message.body);
+        if (msg?.payload?.latitude && msg?.payload?.longitude) {
+          setWorkerCoords({ lat: Number(msg.payload.latitude), lng: Number(msg.payload.longitude) });
+        }
+        if (msg?.event === 'STATUS_CHANGED') onRefresh();
+      } catch {}
+    });
+    return () => { sub.unsubscribe(); };
+  }, [client, connected, booking?.id, booking?.status, onRefresh]);
+
+  const handleMaskedCall = async () => {
+    setCallingMasked(true);
+    try {
+      const res = await api.post('/telephony/exotel/masked-call', { bookingId: booking.id });
+      const virtualNum = res.data?.data?.masked_virtual_number || '+91-80-XXXX-4200';
+      toast.success(`Privacy bridge ready (${virtualNum}). Connecting safely…`);
+    } catch {
+      toast.error('Unable to start masked call right now.');
+    } finally {
+      setCallingMasked(false);
+    }
+  };
+
+  const handleCreateDispute = async () => {
+    if (!disputeReason.trim()) return;
+    setSubmittingDispute(true);
+    try {
+      await api.post('/disputes', {
+        bookingId: booking.id,
+        reason: disputeReason,
+        description: disputeDesc,
+      });
+      toast.success('Dispute ticket submitted to cooperative support.');
+      setShowDispute(false);
+      setDisputeDesc('');
+    } catch {
+      toast.error('Failed to submit dispute ticket.');
+    } finally {
+      setSubmittingDispute(false);
+    }
+  };
 
   const statusCfg = STATUS_CONFIG[booking.status] || { label: booking.status, dot: 'bg-neutral-400' };
   const isActive = ['ACCEPTED', 'ARRIVED', 'IN_PROGRESS'].includes(booking.status);
@@ -186,15 +247,26 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
                     {booking.worker_rating > 0 && (
                       <span className="text-xs font-medium text-neutral-500">★ {Number(booking.worker_rating).toFixed(1)}</span>
                     )}
+                    {booking.worker_phone && (
+                      <span className="text-[11px] font-mono text-neutral-400">
+                        +91 ••••••{String(booking.worker_phone).slice(-4)}
+                      </span>
+                    )}
                   </div>
                 </div>
                 {booking.worker_phone && (
-                  <a href={`tel:${booking.worker_phone}`}
-                    className="w-10 h-10 flex items-center justify-center rounded-full border border-black/[0.08] dark:border-white/[0.12] bg-white/70 dark:bg-neutral-800/70 hover:bg-white text-neutral-700 dark:text-neutral-200 transition-colors shrink-0">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <button
+                    type="button"
+                    onClick={handleMaskedCall}
+                    disabled={callingMasked}
+                    title="Privacy-masked call"
+                    className="px-3 h-9 inline-flex items-center gap-1.5 rounded-full border border-[#E5DFD3] dark:border-white/[0.12] bg-white/70 dark:bg-neutral-800/70 hover:bg-white text-xs font-medium text-[#2F5D50] dark:text-[#D6C7B2] transition-colors shrink-0"
+                  >
+                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
-                  </a>
+                    {callingMasked ? 'Bridging…' : 'Masked Call'}
+                  </button>
                 )}
               </div>
             ) : (
@@ -276,6 +348,31 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
             </div>
           )}
 
+          {/* Live Worker Tracking Map & ETA */}
+          {hasWorker && isActive && (
+            <div className="px-6 py-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-medium text-neutral-500 uppercase tracking-wider">Live Arrival Tracking</p>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2F5D50]/10 dark:bg-[#D6C7B2]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#2F5D50] dark:text-[#D6C7B2]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#2F5D50] dark:bg-[#D6C7B2] animate-pulse" />
+                  {booking.status === 'ARRIVED' ? 'Arrived at location' : booking.status === 'IN_PROGRESS' ? 'Work in progress' : 'ETA ~8–12 min'}
+                </span>
+              </div>
+              <div className="h-44 w-full rounded-2xl overflow-hidden border border-[#E5DFD3] dark:border-white/[0.12]">
+                <MapPicker
+                  readOnly
+                  initialPosition={workerCoords || { lat: 12.9716, lng: 77.5946 }}
+                  destinationPosition={
+                    booking.latitude && booking.longitude
+                      ? { lat: Number(booking.latitude), lng: Number(booking.longitude) }
+                      : { lat: 12.9784, lng: 77.6012 }
+                  }
+                  onLocationSelect={() => {}}
+                />
+              </div>
+            </div>
+          )}
+
           {/* SOS & Cancel */}
           {isActive && (
             <div className="px-6 py-4 space-y-2.5">
@@ -290,6 +387,45 @@ function JobDetailPanel({ booking, token, onClose, onRefresh }: {
               </button>
             </div>
           )}
+
+          {/* Report Issue / File Dispute */}
+          <div className="px-6 py-4">
+            {!showDispute ? (
+              <button
+                type="button"
+                onClick={() => setShowDispute(true)}
+                className="w-full py-2 text-xs font-medium text-neutral-500 hover:text-[#B86B4B] dark:hover:text-[#C98263] transition-colors"
+              >
+                Report an Issue or Dispute
+              </button>
+            ) : (
+              <div className="space-y-3 rounded-2xl border border-[#E5DFD3] dark:border-white/[0.12] bg-black/[0.02] dark:bg-white/[0.03] p-4">
+                <p className="text-xs font-semibold">Submit Support Dispute</p>
+                <select
+                  value={disputeReason}
+                  onChange={(e) => setDisputeReason(e.target.value)}
+                  className="w-full rounded-xl border border-[#E5DFD3] dark:border-white/[0.12] bg-white/80 dark:bg-neutral-900/80 px-3 py-2 text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50"
+                >
+                  <option value="Billing / Receipt Mismatch">Billing / Receipt Mismatch</option>
+                  <option value="Worker Delayed or No-Show">Worker Delayed or No-Show</option>
+                  <option value="Incomplete Repair Quality">Incomplete Repair Quality</option>
+                  <option value="Safety or Conduct Concern">Safety or Conduct Concern</option>
+                </select>
+                <textarea
+                  value={disputeDesc}
+                  onChange={(e) => setDisputeDesc(e.target.value)}
+                  placeholder="Describe what happened..."
+                  className="w-full rounded-xl border border-[#E5DFD3] dark:border-white/[0.12] bg-white/80 dark:bg-neutral-900/80 p-2.5 text-xs min-h-[70px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D50]/50"
+                />
+                <div className="flex gap-2">
+                  <GlassButton size="sm" onClick={() => setShowDispute(false)} className="flex-1">Cancel</GlassButton>
+                  <GlassButton size="sm" material="tinted" className="flex-1 bg-[#B86B4B] text-white" disabled={submittingDispute} onClick={handleCreateDispute}>
+                    {submittingDispute ? 'Submitting…' : 'Submit Dispute'}
+                  </GlassButton>
+                </div>
+              </div>
+            )}
+          </div>
 
           {showCancelConfirm && (
             <div className="absolute inset-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md flex flex-col p-6 items-center justify-center">
@@ -389,14 +525,17 @@ export default function CustomerDashboard() {
     setLoading(true);
     try {
       const res = await api.get('/bookings/customer', { headers: { Authorization: `Bearer ${token}` } });
-      if (res.data.data?.length > 0) {
-        setPastBookings([...res.data.data].sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()));
-      } else throw new Error("empty");
+      const rows = res.data?.data || [];
+      setPastBookings([...rows].sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()));
     } catch {
-      setPastBookings([
-        { id: 'mock-b1', serviceType: 'PLUMBER', status: 'COMPLETED', date: new Date(Date.now() - 172800000).toISOString(), address: '123 Brigade Road, Bengaluru', pincode: '560001', amount: 1250, worker_name: 'Ramesh Kumar', worker_phone: '+919876543210', worker_tier: 'SKILLED', worker_iti_certified: true, worker_rating: 4.8, otp_code: '826451', customer_rating: 4 },
-        { id: 'mock-b2', serviceType: 'AC_REPAIR', status: 'ACCEPTED', date: new Date(Date.now() - 3600000).toISOString(), address: 'Indiranagar Phase 2, Bengaluru', pincode: '560038', amount: 600, worker_name: 'Suresh Patel', worker_phone: '+919988776655', worker_tier: 'EXPERT', worker_iti_certified: true, worker_rating: 4.5, otp_code: '194832', customer_rating: null },
-      ]);
+      if (process.env.NEXT_PUBLIC_USE_MOCK === 'true') {
+        setPastBookings([
+          { id: 'mock-b1', serviceType: 'PLUMBER', status: 'COMPLETED', date: new Date(Date.now() - 172800000).toISOString(), address: '123 Brigade Road, Bengaluru', pincode: '560001', amount: 1250, worker_name: 'Ramesh Kumar', worker_phone: '+919876543210', worker_tier: 'SKILLED', worker_iti_certified: true, worker_rating: 4.8, otp_code: '826451', customer_rating: 4 },
+        ]);
+      } else {
+        setPastBookings([]);
+        toast.error('Unable to load your bookings. Please check your connection.');
+      }
     } finally { setLoading(false); }
   };
 

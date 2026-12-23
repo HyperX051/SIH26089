@@ -80,6 +80,10 @@ public class Worker {
     @Column(name = "approval_status", length = 50)
     private String approvalStatus = "PENDING";
 
+    @Builder.Default
+    @Column(name = "suspended")
+    private Boolean suspended = Boolean.FALSE;
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private OffsetDateTime createdAt;

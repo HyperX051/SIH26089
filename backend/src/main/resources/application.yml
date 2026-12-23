@@ -68,3 +68,12 @@ logging:
     com.sih.gig: DEBUG
     org.springframework.security: WARN
     org.flywaydb: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
